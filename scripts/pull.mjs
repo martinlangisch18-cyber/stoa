@@ -1,0 +1,34 @@
+// Holt die letzten Tage aller Datentypen und fuehrt sie mit dem bisherigen Verlauf zusammen.
+import { accessToken } from './google.mjs';
+import { merge, DAILY } from './transform.mjs';
+
+const BASE = 'https://health.googleapis.com/v4/users/me/dataTypes/', types = ['sleep', ...Object.keys(DAILY)];
+const date = off => new Date(Date.now() + off * 86_400_000).toISOString().slice(0, 10);
+
+async function get(url, token) {
+  for (let n = 0; ; n++) {
+    const r = await fetch(url, { headers: { authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(20_000) });
+    if (r.ok) return r.json();
+    if (n < 3 && (r.status === 429 || r.status >= 500)) { await r.body?.cancel(); await new Promise(f => setTimeout(f, 1000 * 2 ** n + Math.random() * 500)); continue; }
+    const j = await r.json().catch(() => ({}));
+    throw new Error(`${new URL(url).pathname.split('/')[5]}: ${r.status} ${j.error?.status ?? ''} ${j.error?.message ?? ''}`);
+  }
+}
+async function all(type, days, token) {
+  const sleep = type === 'sleep', field = sleep ? 'sleep.interval.civil_end_time' : `${type.replaceAll('-', '_')}.date`;
+  const from = date(-days), to = date(2); // bis uebermorgen, damit keine Zeitzone den heutigen Tag abschneidet
+  const out = []; let pageToken = '';
+  do {
+    const q = new URLSearchParams({ filter: `${field} >= "${from}" AND ${field} < "${to}"`, pageSize: '25' });
+    if (pageToken) q.set('pageToken', pageToken);
+    const j = await get(`${BASE}${type}/dataPoints${sleep ? ':reconcile' : ''}?${q}`, token);
+    out.push(...(j.dataPoints ?? [])); pageToken = j.nextPageToken;
+  } while (pageToken);
+  return out;
+}
+
+// Schlaegt ein Datentyp fehl, bricht alles ab und der alte Stand bleibt unveraendert.
+export async function pull(old, days) {
+  const token = await accessToken();
+  return merge(old, Object.fromEntries(await Promise.all(types.map(async t => [t, await all(t, days, token)]))));
+}

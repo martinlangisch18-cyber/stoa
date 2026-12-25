@@ -1,0 +1,26 @@
+// Lokale Vorschau: node scripts/serve.mjs  ->  http://localhost:8731
+// Passwortabfrage testen: /?enc&demo=30, Passwort: beispiel
+// Echte Daten aus ~/.stoa/data.json. Beispieldaten: /?demo=400 oder /?demo=30&gaps=1
+import http from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { DIR } from './google.mjs';
+import { demo } from './demo.mjs';
+import { encrypt } from './crypto.mjs';
+
+const PORT = 8731, ROOT = join(import.meta.dirname, '..');
+http.createServer(async (req, res) => {
+  const send = (code, type, body) => res.writeHead(code, { 'content-type': type + '; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' }).end(body);
+  // Nur dieser Rechner: fremde Hostnamen abweisen, damit keine Webseite die Daten auslesen kann.
+  if (![`localhost:${PORT}`, `127.0.0.1:${PORT}`].includes(req.headers.host)) return send(403, 'text/plain', 'Nein');
+  const u = new URL(req.url, 'http://localhost');
+  try {
+    if (u.pathname === '/' || u.pathname === '/index.html') return send(200, 'text/html', await readFile(join(ROOT, 'index.html')));
+    if (u.pathname === '/datenschutz.html') return send(200, 'text/html', await readFile(join(ROOT, 'datenschutz.html')));
+    if (u.pathname === '/data.json') return send(200, 'application/json', u.searchParams.has('demo')
+      ? JSON.stringify(demo(Number(u.searchParams.get('demo')), u.searchParams.has('gaps'))) : await readFile(join(DIR, 'data.json')));
+    if (u.pathname === '/data.enc.json' && u.searchParams.has('demo')) return send(200, 'application/json',
+      JSON.stringify(await encrypt(demo(Number(u.searchParams.get('demo'))), 'beispiel', 'AAECAwQFBgcICQoLDA0ODw==')));
+    send(404, 'text/plain', 'Nicht gefunden');
+  } catch (e) { send(e.code === 'ENOENT' ? 404 : 500, 'text/plain', 'Keine Daten. Erst node scripts/fetch.mjs ausfuehren.'); }
+}).listen(PORT, '127.0.0.1', () => console.log(`Stoa: http://localhost:${PORT}`));

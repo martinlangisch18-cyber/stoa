@@ -1,0 +1,11 @@
+# Zugangsdaten und Klartextdaten gehoeren nie ins Repo
+client_secret*.json
+credentials*.json
+token*.json
+.env*
+raw/
+data.json
+*.plain.json
+node_modules/
+dist/
+HANDOFF.md
