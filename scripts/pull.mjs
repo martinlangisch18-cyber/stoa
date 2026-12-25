@@ -1,13 +1,13 @@
 // Holt die letzten Tage aller Datentypen und fuehrt sie mit dem bisherigen Verlauf zusammen.
 import { accessToken } from './google.mjs';
-import { merge, DAILY } from './transform.mjs';
+import { merge, night, isNight, HR_STEP, DAILY } from './transform.mjs';
 
 const BASE = 'https://health.googleapis.com/v4/users/me/dataTypes/', types = ['sleep', ...Object.keys(DAILY)];
 const date = off => new Date(Date.now() + off * 86_400_000).toISOString().slice(0, 10);
 
-async function get(url, token) {
+async function get(url, token, body) {
   for (let n = 0; ; n++) {
-    const r = await fetch(url, { headers: { authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(20_000) });
+    const r = await fetch(url, { ...(body && { method: 'POST', body: JSON.stringify(body) }), headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' }, signal: AbortSignal.timeout(20_000) });
     if (r.ok) return r.json();
     if (n < 3 && (r.status === 429 || r.status >= 500)) { await r.body?.cancel(); await new Promise(f => setTimeout(f, 1000 * 2 ** n + Math.random() * 500)); continue; }
     const j = await r.json().catch(() => ({}));
@@ -27,8 +27,31 @@ async function all(type, days, token) {
   return out;
 }
 
+// Puls je Nacht. Fertige Naechte werden nicht noch einmal geholt, nur die letzten 3 Tage und geaenderte.
+async function pulse(old, sleep, token) {
+  const have = new Map(old.map(x => [x.d, x])), fresh = date(-3);
+  const todo = sleep.map(p => p.sleep).filter(s => {
+    if (!s || !isNight(s)) return false;
+    const n = night(s), o = have.get(n.d);
+    return n.d >= fresh || !o?.hr || o.bed !== n.bed || o.len !== n.len;
+  });
+  const worker = async () => {
+    for (let s; (s = todo.pop());) {
+      const { startTime, endTime } = s.interval, hr = []; let pageToken;
+      do {
+        const j = await get(`${BASE}heart-rate/dataPoints:rollUp`, token, { range: { startTime, endTime }, windowSize: `${HR_STEP * 60}s`, pageSize: 2000, ...(pageToken && { pageToken }) });
+        hr.push(...(j.rollupDataPoints ?? [])); pageToken = j.nextPageToken;
+      } while (pageToken);
+      s.hr = hr;
+    }
+  };
+  await Promise.all(Array.from({ length: 4 }, worker));
+}
+
 // Schlaegt ein Datentyp fehl, bricht alles ab und der alte Stand bleibt unveraendert.
 export async function pull(old, days) {
   const token = await accessToken();
-  return merge(old, Object.fromEntries(await Promise.all(types.map(async t => [t, await all(t, days, token)]))));
+  const raw = Object.fromEntries(await Promise.all(types.map(async t => [t, await all(t, days, token)])));
+  await pulse(old, raw.sleep, token);
+  return merge(old, raw);
 }

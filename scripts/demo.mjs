@@ -14,11 +14,18 @@ export function demo(count, gaps = false) {
       hrv: Math.round(46 + i * .012 + wave * 3 + (sleep - 440) * .045 + N() * 5), rhr: Math.round(61 - i * .008 - wave * 1.2 - (sleep - 440) * .012 + N() * 1.6),
       ox: 95.8 + N() * .6, br: 14.3 + N() * .5, te: N() * .22 });
   }
+  // Puls mit eigenem Zufall, damit die uebrigen Beispielwerte gleich bleiben
+  let z = 77; const Q = () => { z = (z * 16807) % 2147483647; return z / 2147483647; };
+  for (const x of D) { let v = x.rhr + 4; x.hr = Array.from({ length: Math.ceil(x.len / 2) }, (_, i) => {
+    const k = x.seg.find(q => i * 2 < q[1] + q[2])?.[0] ?? 0;
+    v += (x.rhr + [13, 3, -2, -5][k] - v) * .3 + (Q() - .5) * 4; return Math.round(v + (Q() < .02 ? 9 : 0)); }); }
   const out = count > 0 ? D.slice(-count) : [];
   if (gaps) out.forEach((x, i) => {
     const k = out.length - 1 - i;
     if (k % 9 == 2 || k % 9 == 3) for (const f in x) { if (f != 'd') x[f] = null; } // Band nicht getragen
     if (k % 9 == 5) x.hrv = x.te = null;                                              // Einzelwerte fehlen
+    if (k % 9 == 1 && x.hr) x.hr.fill(null, 60, 110);                                 // Pulsluecke
+    if (k % 9 == 7) x.hr = null;                                                      // kein Puls
     if (k % 9 == 6) x.seg = x.ph = null;                                              // keine Phasen erkannt
   });
   return { updated: new Date().toISOString(), demo: true, nights: out };

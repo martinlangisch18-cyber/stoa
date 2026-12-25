@@ -68,7 +68,7 @@ main{max-width:560px;margin:auto;padding:8px 20px calc(92px + env(safe-area-inse
 .oben{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 16px;margin-top:8px}.neben{text-align:right;font-size:14px;color:var(--text2);line-height:20px;margin-left:auto}.neben b{display:block;font-size:20px;line-height:28px;color:var(--a);white-space:nowrap}
 .unter{margin-top:12px}#schlaf{--a:var(--lav)}#sv{flex-direction:column}body[data-v=schlaf] #sv{display:flex}
 .lese{min-height:24px;margin-top:28px;font-size:14px;color:var(--text2)}.lese b{color:var(--text);font-weight:600}
-#hyp,#tr{touch-action:pan-y}#hyp{margin-top:8px}
+#hyp,#tr,#pk{touch-action:pan-y}#pk{margin-top:8px}.puls{margin-top:32px}.puls .lese{margin-top:12px}.drei{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.drei b{display:block;font-size:20px;line-height:28px}.drei small{font-size:14px;font-weight:400;color:var(--text2)}.puls .klein.unter{margin-top:16px}#hyp{margin-top:8px}
 .ph{list-style:none;margin-top:12px}.ph li{display:grid;grid-template-columns:8px 1fr auto 104px;gap:12px;align-items:center;min-height:44px}.ph i{width:8px;height:8px;border-radius:50%}.ph span{color:var(--text2);font-size:14px}
 .woche{background:#181924;border-radius:16px;padding:20px 16px 12px;margin-top:32px}.woche>div:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.woche b{font-size:22px;letter-spacing:-.02em;white-space:nowrap}
 .saeulen{position:relative;display:grid;grid-template-columns:repeat(7,1fr);height:148px;margin:20px 46px 0 0}.saeulen button,.saeulen>span{position:relative;height:100%}.saeulen i{position:absolute;bottom:32px;left:50%;width:16px;margin-left:-8px;border-radius:4px;background:#5A5478;height:calc((100% - 32px)*var(--h))}.saeulen [aria-pressed=true] i{background:var(--lav)}
@@ -234,25 +234,59 @@ function schlaf(){
   if(x.seg)o+=`<p class="lese" id="hl" aria-live="polite"></p><svg class="voll" id="hyp" tabindex="0" role="img" aria-label="Schlafphasen von ${von(x)} Uhr. ${PH.map((p,i)=>`${p[0]} ${txt('sleep',x.ph[i])}`).join(', ')}. Mit Pfeiltasten durch die Abschnitte gehen."></svg>
   <ul class="ph">${PH.map((p,i)=>`<li><i style="background:${p[1]}"></i>${p[0]}<span>${Math.round(x.ph[i]/x.len*100)} %</span><b class="wert">${txt('sleep',x.ph[i])}</b></li>`).join('')}</ul>`;
   const w=Array.from({length:7},(_,i)=>cur-6+i),v=w.map(n=>D[n]?.sleep).filter(z=>z!=null),mx=Math.max(ziel*1.06,...v,60)*1.04;
+  const pu=puls0(x);if(x.seg)o+=pu;
   o+=`<div class="woche"><div><span>Schlafdauer<br><small class="klein">Ø ${v.length==7?'letzte 7 Nächte':v.length==1?'aus 1 Nacht':`aus ${v.length} von 7 Nächten`}</small></span><b>${txt('sleep',v.length?avg(v):null)}</b></div><div class="saeulen" role="group" aria-label="Letzte sieben Nächte">${ziel?`<div class="ziel" style="--h:${ziel/mx}"><em>Ziel<br>${txt('sleep',ziel)}</em></div>`:''}${w.map(n=>{const y=D[n],d=y?.d??new Date(D[0].d.getFullYear(),D[0].d.getMonth(),D[0].d.getDate()+n),b=`<i style="--h:${(y?.sleep??0)/mx}"></i><u>${y&&y.sleep==null?'–':day(d,{weekday:'short'}).replace('.','')}</u>`;
     return y?`<button data-n="${n}" aria-pressed="${n==cur}" aria-label="${wd(y)}: ${y.sleep==null?'keine Nacht aufgezeichnet':txt('sleep',y.sleep)}">${b}</button>`:`<span aria-hidden="true">${b}</span>`}).join('')}</div></div>`;
   if(has&&!x.seg)o+='<p class="klein unter">Für diese Nacht hat Fitbit keine Schlafphasen erkannt, nur die Dauer.</p>';
+  if(!x.seg)o+=pu;
   $('sv').innerHTML=o;
   if(x.seg){const h=$('hyp');h.onpointerdown=h.onpointermove=e=>{const m=(e.clientX-h.getBoundingClientRect().left-HL)/(h.clientWidth-HL)*x.len,i=x.seg.findIndex(q=>m<q[1]+q[2]);wahl(i<0?x.seg.length-1:i)};h.onpointerleave=e=>{if(e.pointerType=='mouse')wahl(null)};
     h.onkeydown=e=>{const m={ArrowLeft:-1,ArrowRight:1}[e.key];if(m){e.preventDefault();wahl(C((seg??(m>0?-1:x.seg.length))+m,0,x.seg.length-1))}}}
-  hyp();
+  hyp();pulsInit();
 }
 const HL=48,wahl=i=>{if(i===seg)return;seg=i;hyp()};
+const zeiten=(x,W)=>{const X=t=>HL+(t-x.bed)/x.len*(W-HL),z=[[x.bed,'start',HL],[x.bed+x.len,'end',W]];for(let t=Math.ceil(x.bed/120)*120;t<x.bed+x.len;t+=120)if(X(t)>HL+58&&X(t)<W-58)z.push([t,'middle',X(t)]);return z};
 function hyp(){
   const x=D[cur],el=$('hyp');if(!el||!el.clientWidth)return;const W=el.clientWidth,rh=44,H=204,X=m=>HL+m/x.len*(W-HL);let o='';
   PH.forEach((p,i)=>o+=`<path d="M${HL} ${i*rh+16}H${W}" stroke="#272B31"/><text x="0" y="${i*rh+20}">${p[0]}</text>`);
   x.seg.forEach((q,i)=>{const b=X(q[1]+q[2]),n=x.seg[i+1];if(n)o+=`<path d="M${b.toFixed(1)} ${Math.min(q[0],n[0])*rh+16}V${Math.max(q[0],n[0])*rh+16}" stroke="#565470"/>`});
   x.seg.forEach((q,i)=>{const a=X(q[1]),b=X(q[1]+q[2]);o+=`<rect x="${a.toFixed(1)}" y="${q[0]*rh+4}" width="${Math.max(2,b-a).toFixed(1)}" height="24" rx="${Math.min(4,(b-a)/3).toFixed(1)}" fill="${PH[q[0]][1]}"${seg!=null&&seg!=i?' opacity=".4"':''}/>`});
-  const zt=[[x.bed,'start'],[x.bed+x.len,'end']];for(let t=Math.ceil(x.bed/120)*120;t<x.bed+x.len;t+=120)if(X(t-x.bed)>HL+58&&X(t-x.bed)<W-58)zt.push([t,'middle']);
-  zt.forEach(([t,a])=>o+=`<text x="${X(t-x.bed).toFixed(1)}" y="${H-6}" text-anchor="${a}">${clock(t)}</text>`);
+  zeiten(x,W).forEach(([t,a,px])=>o+=`<text x="${px.toFixed(1)}" y="${H-6}" text-anchor="${a}">${clock(t)}</text>`);
   el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.setAttribute('height',H);el.innerHTML=o;const q=x.seg[seg];
   $('hl').innerHTML=q?`<b>${PH[q[0]][0]}</b> ${clock(x.bed+q[1])} – ${clock(x.bed+q[1]+q[2])} · ${txt('sleep',q[2])}`:'Abschnitt im Diagramm antippen';
 }
+
+/* Puls im Schlaf: ein Wert je 2 Minuten ab Einschlafbeginn */
+let pi=null;const PS=2,uhr=(x,i)=>clock(x.bed+i*PS);
+function puls0(x){
+  if(x.sleep==null)return'';
+  if(!x.hr)return'<div class="puls"><h2 class="rub">Puls im Schlaf</h2><p class="klein unter">Für diese Nacht liegt kein Pulsverlauf vor.</p></div>';
+  const v=x.hr.filter(z=>z!=null),lo=Math.min(...v),hi=Math.max(...v),r=x.rhr,un=r==null?0:Math.round(v.filter(z=>z<=r).length/v.length*100);
+  const w=(n,z,t)=>`<div><span class="klein">${n}</span><b>${z} <small>/min</small></b><span class="klein">${t}</span></div>`;
+  return`<div class="puls"><div class="zk" style="padding:0"><h2 class="rub">Puls im Schlaf</h2><span>${r==null?'':`Gestrichelt: Ruhepuls ${r}`}</span></div><p class="lese" id="pl" aria-live="polite"></p>
+  <svg class="voll" id="pk" tabindex="0" role="img" aria-label="Puls von ${von(x)} Uhr. Durchschnitt ${de(avg(v))}, niedrigster Wert ${lo} um ${uhr(x,x.hr.indexOf(lo))} Uhr, höchster Wert ${hi} um ${uhr(x,x.hr.indexOf(hi))} Uhr. Mit Pfeiltasten ablesen."></svg>
+  <div class="drei">${w('Tiefster',lo,uhr(x,x.hr.indexOf(lo))+' Uhr')}${w('Schnitt',de(avg(v)),'ganze Nacht')}${w('Höchster',hi,uhr(x,x.hr.indexOf(hi))+' Uhr')}</div>
+  ${r==null?'<p class="klein unter">Der Ruhepuls fehlt für diesen Tag, deshalb gibt es keine Vergleichslinie.</p>':`<p class="klein unter">${un} % der Nacht höchstens bei deinem Ruhepuls von ${r}, ${100-un} % darüber.</p>`}</div>`;
+}
+function pulsInit(){pi=null;const p=$('pk'),x=D[cur];if(!p)return;
+  p.onpointerdown=p.onpointermove=e=>{pi=Math.floor((e.clientX-p.getBoundingClientRect().left-HL)/(p.clientWidth-HL)*x.len/PS);pulsLese()};
+  p.onpointerleave=e=>{if(e.pointerType=='mouse'){pi=null;pulsLese()}};p.onblur=()=>{pi=null;pulsLese()};
+  p.onkeydown=e=>{const m={ArrowLeft:-1,ArrowRight:1}[e.key];if(m){e.preventDefault();pi=pi==null?(m>0?0:x.hr.length-1):pi+m*(e.shiftKey?15:1);pulsLese()}};puls()}
+let PK=null;
+function puls(){
+  const x=D[cur],el=$('pk');PK=null;if(!el||!el.clientWidth)return;const W=el.clientWidth,H=212,b=28,t=10,v=x.hr.filter(z=>z!=null),r=x.rhr;
+  const lo0=Math.min(...v,r??Infinity),hi0=Math.max(...v,r??-Infinity),st=[5,10,20,50].find(q=>Math.ceil(hi0/q)-Math.floor(lo0/q)<=4)||50,lo=Math.floor(lo0/st)*st,hi=Math.max(lo+st,Math.ceil(hi0/st)*st);
+  const X=i=>HL+Math.min(1,(i+.5)*PS/x.len)*(W-HL),Y=q=>t+(hi-q)/(hi-lo)*(H-b-t);let o='';
+  for(let q=lo;q<=hi;q+=st)o+=`<path d="M${HL} ${Y(q)}H${W}" stroke="#272B31"/><text x="0" y="${Y(q)+4}">${q}</text>`;
+  zeiten(x,W).forEach(([z,a,px])=>o+=`<text x="${px.toFixed(1)}" y="${H-6}" text-anchor="${a}">${clock(z)}</text>`);
+  o+=`<path d="${x.hr.map((z,i)=>z==null?'':(x.hr[i-1]!=null?'L':'M')+X(i).toFixed(1)+' '+Y(z).toFixed(1)).join('')}" fill="none" stroke="#B4A1FF" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+  if(r!=null)o+=`<path d="M${HL} ${Y(r).toFixed(1)}H${W}" stroke="#F3F5F7" stroke-opacity=".75" stroke-dasharray="3 5"/>`;
+  el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.setAttribute('height',H);el.innerHTML=o+'<g id="pc"></g>';PK={X,Y,H,b,t};pulsLese();
+}
+function pulsLese(){const x=D[cur],c=$('pc');if(!c||!PK)return;if(pi==null){c.innerHTML='';$('pl').textContent='Kurve berühren für den Puls zur Uhrzeit';return}
+  const i=pi=C(pi,0,x.hr.length-1),z=x.hr[i],a=PK.X(i),q=x.seg?.find(s=>i*PS+1<s[1]+s[2]);
+  c.innerHTML=`<path d="M${a} ${PK.t}V${PK.H-PK.b}" stroke="#F3F5F7" stroke-opacity=".7"/>`+(z==null?'':`<circle cx="${a}" cy="${PK.Y(z)}" r="4.5" fill="var(--bg)" stroke="#F3F5F7" stroke-width="2"/>`);
+  $('pl').innerHTML=`${uhr(x,i)} Uhr · <b>${z==null?'kein Wert':z+' /min'}</b>${q?' · '+PH[q[0]][0]:''}`}
 
 /* Trends: der Zeitraum endet am gewählten Tag */
 let P=null;
@@ -321,7 +355,7 @@ $('wd').innerHTML=wk.every(x=>x.c>1)?wk.map(x=>`<div class="${x.v==bst?'best':''
 const mo={};D.slice(-215).forEach(x=>{(mo[x.d.getFullYear()*12+x.d.getMonth()]??=[]).push(x)});
 $('mo').innerHTML=Object.keys(mo).sort((a,b)=>b-a).slice(0,6).map(k=>{const a=mo[k],f=(q,g=de)=>{const v=vals(a,q);return v.length?g(avg(v)):'–'};return`<tr><td>${day(a[0].d,{month:'long'})}</td><td>${f('sleep',v=>txt('sleep',v))}</td><td>${f('rec')}</td><td>${f('hrv')}</td><td>${f('rhr')}</td></tr>`}).join('');
 render();
-let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!=lw){lw=innerWidth;hyp();trend()}});
+let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!=lw){lw=innerWidth;hyp();puls();trend()}});
 })();
 </script>
 </body>

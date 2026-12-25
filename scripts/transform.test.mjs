@@ -54,4 +54,11 @@ test('Nachtrag ersetzt alte Werte, fehlende Antworten loeschen nichts', () => {
   const b = merge(a, { sleep: [sleep('2026-01-10T22:00:00Z', [...N, ['LIGHT', 30]])] });
   assert.equal(b[0].sleep, 420); assert.equal(b.length, 1);
 });
+test('Puls: Reihenfolge egal, Luecken null, Nachtrag ohne Puls behaelt ihn', () => {
+  const s = sleep('2026-01-10T22:00:00Z', [['LIGHT', 9]]), p = (m, v) => ({ startTime: T('2026-01-10T22:00:00Z', m), heartRate: { beatsPerMinuteAvg: v } });
+  s.sleep.hr = [p(8, 61.6), p(2, 55.2), p(0, 58), p(400, 99)];
+  const a = merge([], { sleep: [s] }); assert.deepEqual(a[0].hr, [58, 55, null, null, 62]);
+  assert.deepEqual(merge(a, { sleep: [sleep('2026-01-10T22:00:00Z', [['LIGHT', 9]])] })[0].hr, a[0].hr);
+  s.sleep.hr = []; assert.equal(merge([], { sleep: [s] })[0].hr, null);
+});
 test('ohne Daten leer', () => assert.deepEqual(merge([], {}), []));

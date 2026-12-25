@@ -1,6 +1,7 @@
 // Reine Umrechnung: Antworten der Google Health API -> Naechte im Format der App (siehe HANDOFF.md).
 // Unterschiede zu den Beispieldaten: d ist 'JJJJ-MM-TT', fehlende Werte sind null, rec berechnet die App.
 const PHASE = { AWAKE: 0, REM: 1, LIGHT: 2, DEEP: 3 };
+export const HR_STEP = 2;
 const MIN = 60_000, DAY = 86_400_000;
 export const DAILY = {
   'daily-heart-rate-variability': ['dailyHeartRateVariability', v => ({ hrv: round(v.averageHeartRateVariabilityMilliseconds) })],
@@ -18,7 +19,7 @@ function round(v) { const n = num(v); return n == null ? null : Math.round(n); }
 const local = (t, off) => Date.parse(t) + (parseFloat(off) || 0) * 1000;
 const iso = ms => new Date(ms).toISOString().slice(0, 10);
 const pad = n => String(n).padStart(2, '0');
-const empty = d => ({ d, seg: null, ph: null, sleep: null, bed: null, len: null, hrv: null, rhr: null, ox: null, br: null, te: null });
+const empty = d => ({ d, seg: null, ph: null, sleep: null, bed: null, len: null, hrv: null, rhr: null, ox: null, br: null, te: null, hr: null });
 
 export function night(s) {
   const { startTime, startUtcOffset, endTime, endUtcOffset } = s.interval;
@@ -26,6 +27,12 @@ export function night(s) {
   const d = iso(local(endTime, endUtcOffset));
   const out = { d, seg: null, ph: null, sleep: round(s.summary?.minutesAsleep), len: at(endTime),
     bed: Math.round((local(startTime, startUtcOffset) - (Date.parse(d) - DAY)) / MIN) };
+  if (s.hr) {
+    // Puls im Schlaf: ein Mittelwert je HR_STEP Minuten ab Einschlafbeginn, null bei Luecken.
+    const hr = Array(Math.ceil(out.len / HR_STEP)).fill(null);
+    for (const p of s.hr) { const i = Math.round((Date.parse(p.startTime) - t0) / MIN / HR_STEP); if (i >= 0 && i < hr.length) hr[i] = round(p.heartRate?.beatsPerMinuteAvg); }
+    out.hr = hr.some(v => v != null) ? hr : null;
+  }
   const st = [...(s.stages ?? [])].sort((a, b) => Date.parse(a.startTime) - Date.parse(b.startTime));
   if (st.length && st.every(x => x.type in PHASE)) {
     out.seg = []; out.ph = [0, 0, 0, 0];
@@ -41,7 +48,7 @@ export function night(s) {
 }
 
 // Nickerchen zaehlen nicht als Nacht. Ohne Kennzeichnung gilt Schlaf ab 3 Stunden als Nacht.
-const isNight = s => s.metadata?.mainSleep === true || (s.metadata?.mainSleep == null && num(s.summary?.minutesAsleep) >= 180);
+export const isNight = s => s.metadata?.mainSleep === true || (s.metadata?.mainSleep == null && num(s.summary?.minutesAsleep) >= 180);
 
 /** old: bisherige Naechte, raw: { Datentyp: [Datenpunkte] }. Neue Werte ersetzen alte, fehlende loeschen nichts. */
 export function merge(old, raw) {
