@@ -16,7 +16,8 @@ http.createServer(async (req, res) => {
   const u = new URL(req.url, 'http://localhost');
   try {
     if (u.pathname === '/' || u.pathname === '/index.html') return send(200, 'text/html', await readFile(join(ROOT, 'index.html')));
-    if (u.pathname === '/datenschutz.html') return send(200, 'text/html', await readFile(join(ROOT, 'datenschutz.html')));
+    const m = u.pathname.match(/^\/(datenschutz\.html|manifest\.webmanifest|sw\.js|(?:fonts|icons)\/[\w-]+\.(?:woff2|png))$/);
+    if (m) return send(200, { html: 'text/html', webmanifest: 'application/manifest+json', js: 'text/javascript', woff2: 'font/woff2', png: 'image/png' }[m[1].split('.').pop()], await readFile(join(ROOT, m[1])));
     if (u.pathname === '/data.json') return send(200, 'application/json', u.searchParams.has('demo')
       ? JSON.stringify(demo(Number(u.searchParams.get('demo')), u.searchParams.has('gaps'))) : await readFile(join(DIR, 'data.json')));
     if (u.pathname === '/data.enc.json' && u.searchParams.has('demo')) return send(200, 'application/json',

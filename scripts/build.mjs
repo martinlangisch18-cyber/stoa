@@ -1,6 +1,6 @@
 // Baut die Webseite in dist/: index.html und die verschluesselte Datendatei. Laeuft stuendlich in GitHub Actions.
 // Die Logs sind oeffentlich, deshalb keine Messwerte und keine Anzahlen ausgeben.
-import { mkdir, writeFile, copyFile } from 'node:fs/promises';
+import { mkdir, writeFile, cp } from 'node:fs/promises';
 import { join } from 'node:path';
 import { pull } from './pull.mjs';
 import { encrypt, decrypt } from './crypto.mjs';
@@ -22,6 +22,6 @@ if (url) {
 const nights = await pull(old, old.length ? 14 : 400);
 const out = join(import.meta.dirname, '..', 'dist');
 await mkdir(out, { recursive: true });
-for (const f of ['index.html', 'datenschutz.html']) await copyFile(join(out, '..', f), join(out, f));
+for (const f of ['index.html', 'datenschutz.html', 'manifest.webmanifest', 'sw.js', 'fonts', 'icons']) await cp(join(out, '..', f), join(out, f), { recursive: true });
 await writeFile(join(out, 'data.enc.json'), JSON.stringify(await encrypt({ updated: new Date().toISOString(), nights }, pw, salt)));
 console.log(old.length ? 'Fertig, Verlauf ergaenzt.' : 'Fertig, Verlauf neu aufgebaut.');

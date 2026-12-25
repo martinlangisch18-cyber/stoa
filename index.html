@@ -2,17 +2,27 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0e10">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Stoa">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/180.png">
+<link rel="icon" type="image/png" href="icons/192.png">
 <title>Stoa</title>
 <meta name="claude:search" content="Ein dunkles, antik gestaltetes Dashboard für Schlaf und Erholung in deutscher Sprache. Sieben griechische Säulen zeigen die Schlafdauer der Woche, Efeu die Erholung. Man wählt Tage aus, sieht Schlafphasen, HRV, Ruhepuls und Trends über Wochen und Monate. Auch: Schlaftracker, Fitbit-Dashboard, Recovery-App.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Commissioner:wght@400;500;600&display=swap">
 <style>
+@font-face{font-family:Forum;src:url(fonts/forum.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Commissioner;src:url(fonts/commissioner.woff2) format('woff2');font-weight:400 600;font-display:swap}
 :root{color-scheme:dark;--bg:#0e120f;--deep:#090c0a;--ink:#ece6d8;--mute:#a9a897;--gold:#dcc597;--line:#2c332b;--ivy:#6f9a5f;--clay:#cf8163;--stone:#9a9d8c}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Commissioner,system-ui,sans-serif;overflow-x:clip}
 h1,h2,.num{font-family:Forum,Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
 h2{font-size:clamp(28px,4vw,40px)}p{margin:0}
-.in{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+.in{max-width:1240px;margin:auto;padding-left:max(16px,4vw,env(safe-area-inset-left));padding-right:max(16px,4vw,env(safe-area-inset-right))}
 .mute{color:var(--mute)}small,.small{font-size:14px}
 button{font:inherit;color:var(--ink);background:none;border:1px solid var(--line);min-height:44px;min-width:44px;padding:0 14px;cursor:pointer}
 button:hover{border-color:var(--gold)}button[aria-pressed=true]{background:var(--gold);color:#17170f;border-color:var(--gold)}button:disabled{opacity:.35;cursor:default}
@@ -26,7 +36,7 @@ svg{display:block;width:100%}svg text{font-family:Commissioner,system-ui,sans-se
 <body>
 
 <style>
-header{background:linear-gradient(#0a0e10,#161d18)}
+header{background:linear-gradient(#0a0e10,#161d18);padding-top:env(safe-area-inset-top)}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
 .brand{font:28px/1 Forum,Georgia,serif;color:var(--gold)}
 .nav{display:flex;align-items:center;gap:8px}.nav span{min-width:112px;text-align:center}
@@ -95,7 +105,7 @@ header{background:linear-gradient(#0a0e10,#161d18)}
 .wd u{height:16px;text-decoration:none}.wd u i{display:block;height:100%;background:var(--stone);border-radius:0 4px 4px 0}.wd .best i{background:var(--gold)}
 table{width:100%;border-collapse:collapse;margin-top:14px;font-variant-numeric:tabular-nums}
 th{font-weight:500;color:var(--mute);font-size:14px}th,td{padding:12px 4px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left;padding-left:0}
-footer{background:var(--deep);padding-block:26px 40px;color:var(--mute);font-size:14px}footer p{max-width:75ch}footer a{color:var(--gold)}footer p+p{margin-top:8px}
+footer{background:var(--deep);padding-block:26px calc(40px + env(safe-area-inset-bottom));color:var(--mute);font-size:14px}footer p{max-width:75ch}footer a{color:var(--gold)}footer p+p{margin-top:8px}
 @media(max-width:760px){.long .in{grid-template-columns:minmax(0,1fr)}table{font-size:14px}}
 </style>
 <section class="long"><div class="in">
@@ -118,8 +128,11 @@ const vals=(a,k)=>a.map(x=>x[k]).filter(v=>v!=null),nn=(n,s,p)=>`${n} ${n==1?s:p
 /* Daten: ein Eintrag pro Tag, älteste zuerst, ohne Lücken. Fehlende Werte sind null. */
 const note=(h,s)=>{$('head').textContent=h;$('sub').textContent=s;document.body.classList.add('blank')};
 const enc=!['localhost','127.0.0.1'].includes(location.hostname)||new URLSearchParams(location.search).has('enc');
-let data;
-try{const r=await fetch((enc?'data.enc.json':'data.json')+location.search,{cache:'no-store'});if(!r.ok)throw 0;data=await r.json()}
+let data,off=false;const born=Date.now();
+if(enc){navigator.serviceWorker?.register('sw.js').catch(()=>{});navigator.storage?.persist?.().catch(()=>{});
+  /* Als App bleibt die Seite lange offen: beim Zurückkehren nach 30 Minuten neu laden. */
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-born>18e5&&$('lock').hidden)location.reload()})}
+try{const r=await fetch((enc?'data.enc.json':'data.json')+location.search,{cache:'no-store'});if(!r.ok)throw 0;off=r.headers.get('x-stoa')=='offline';data=await r.json()}
 catch{note('Deine Daten sind gerade nicht erreichbar','Prüfe die Verbindung und lade die Seite neu.');return}
 
 /* Entschlüsselung. Gemerkt wird nur der nicht auslesbare Schlüssel, nie das Passwort. */
@@ -142,7 +155,7 @@ async function unlock(f){
 if(enc){data=await unlock(data);show('out',true);$('out').onclick=async()=>{await db('readwrite',s=>s.delete('key')).catch(()=>{});location.reload()}}
 const D=data.nights.map(x=>{const[y,m,d]=x.d.split('-');return{...x,d:new Date(+y,m-1,+d)}}),TOT=D.length;
 if(data.demo){$('stand').textContent='Beispieldaten.';$('demo').hidden=false}
-else{const u=new Date(data.updated);$('stand').textContent=`Zuletzt abgerufen: ${day(u,{day:'numeric',month:'long'})}, ${u.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})} Uhr.`}
+else{const u=new Date(data.updated);$('stand').textContent=`${off?'Offline. ':''}Zuletzt abgerufen: ${day(u,{day:'numeric',month:'long'})}, ${u.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})} Uhr.`}
 if(!TOT){note('Noch keine Nacht aufgezeichnet','Trag dein Fitbit Air beim Schlafen und öffne danach die Google-Health-App, damit es synchronisiert.');return}
 
 /* Vergleiche gibt es erst, wenn in den 30 Tagen davor genug Nächte liegen. */
