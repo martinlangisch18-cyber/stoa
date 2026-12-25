@@ -22,6 +22,6 @@ if (url) {
 const nights = await pull(old, old.length ? 14 : 400);
 const out = join(import.meta.dirname, '..', 'dist');
 await mkdir(out, { recursive: true });
-for (const f of ['index.html', 'datenschutz.html', 'manifest.webmanifest', 'sw.js', 'fonts', 'icons']) await cp(join(out, '..', f), join(out, f), { recursive: true });
+for (const f of ['index.html', 'datenschutz.html', 'manifest.webmanifest', 'sw.js', 'dna.css', 'dna.js', 'fonts', 'icons', 'img']) await cp(join(out, '..', f), join(out, f), { recursive: true });
 await writeFile(join(out, 'data.enc.json'), JSON.stringify(await encrypt({ updated: new Date().toISOString(), nights }, pw, salt)));
 console.log(old.length ? 'Fertig, Verlauf ergaenzt.' : 'Fertig, Verlauf neu aufgebaut.');
