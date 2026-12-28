@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#060809">
+<meta name="theme-color" content="#15120F">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Stoa">
@@ -15,16 +15,16 @@
 <title>Stoa</title>
 <style>
 @font-face{font-family:Inter;src:url(fonts/inter-var.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{--bg:#060809;--text:#F3F5F7;--text2:#9CA5B1;--linie:#272B31;--mint:#62EFBF;--lav:#B4A1FF;--eis:#71BFEA;--orange:#FF945D;--a:var(--mint);color-scheme:dark}
+:root{--bg:#15120F;--fl:#211D18;--text:#F6F0E7;--text2:#B3A797;--linie:#3A332B;--erh:#F2A65A;--schl:#9DAAFF;--rhy:#E98BA5;--a:var(--text);color-scheme:dark}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html{background:var(--bg);-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100svh;background:var(--bg);color:var(--text);font:400 16px/1.5 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent}
-body[data-v=schlaf]{--bg:#0C0D15;--a:var(--lav)}body[data-v=trends]{--a:var(--orange)}body[data-v=mehr]{--a:var(--text)}
+body[data-v=schlaf]{--a:var(--schl)}body[data-v=erholung]{--a:var(--erh)}
 h1,h2,h3,p,ul{margin:0;padding:0}button,input,select{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer}a{color:var(--text)}
 :focus-visible{outline:2px solid var(--text);outline-offset:2px;border-radius:4px}#tt:focus{outline:none}
 svg{display:block}.voll{width:100%}svg text{font-family:inherit;font-size:12px;fill:var(--text2)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.rub{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;line-height:16px;color:var(--text2)}
+.rub{font-size:17px;font-weight:650;letter-spacing:-.01em;line-height:24px}
 .klein{font-size:14px;color:var(--text2)}
 .gross{font-size:clamp(56px,17.5vw,68px);font-weight:700;letter-spacing:-.045em;line-height:1;white-space:nowrap}
 .gross small{font-size:.42em;font-weight:400;letter-spacing:-.01em;color:var(--text2);margin:0 .3em 0 .2em}.gross small:last-child{margin-right:0}
@@ -37,25 +37,34 @@ header{position:sticky;top:0;z-index:2;background:var(--bg);padding:env(safe-are
 #date{min-width:92px;text-align:center;white-space:nowrap;font-size:15px}
 #stand{justify-self:end;text-align:right;font-size:11px;line-height:15px;color:var(--text2)}
 .ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-nav{position:fixed;z-index:2;inset:auto 0 0;background:var(--bg);padding:0 20px env(safe-area-inset-bottom)}
-nav>div{display:grid;grid-template-columns:repeat(4,1fr);max-width:520px;margin:auto;border-top:1px solid var(--linie)}
+nav{position:fixed;z-index:2;inset:auto 0 0;background:var(--bg);padding:0 12px env(safe-area-inset-bottom)}
+nav>div{display:grid;grid-template-columns:repeat(5,1fr);max-width:520px;margin:auto;border-top:1px solid var(--linie)}
 nav button{min-height:60px;display:grid;justify-items:center;align-content:center;gap:3px;font-size:12px;font-weight:600;line-height:16px;color:var(--text2)}nav button[aria-current]{color:var(--a)}
 
 main{max-width:560px;margin:auto;padding:8px 20px calc(92px + env(safe-area-inset-bottom))}
-.v{display:none}body[data-v=heute] #heute,body[data-v=schlaf] #schlaf,body[data-v=trends] #trends,body[data-v=mehr] :is(#mehr,#fuss){display:block}
+.v{display:none}body[data-v=heute] #heute,body[data-v=erholung] #erholung,body[data-v=schlaf] #schlaf,body[data-v=trends] #trends,body[data-v=mehr] :is(#mehr,#fuss){display:block}
 .blank :is(.tag,#stand,nav,#hinweis,.v:not(#fuss)){display:none!important}.blank #fuss{display:block}body:not(.blank) #start{display:none}
 #hinweis{font-size:14px;color:var(--text2);border-block:1px solid var(--linie);padding:12px 0;margin-bottom:16px}
 
 /* Start und Passwort */
 #start{padding:15svh 0 40px}#start h2{font-size:28px;line-height:1.2;letter-spacing:-.02em}#sub{margin-top:8px;color:var(--text2)}
-#lock{margin-top:32px}#lock>div{display:flex;gap:8px;margin-top:8px}#pw{flex:1;min-width:0;height:48px;padding:0 14px;border:1px solid #59616c;border-radius:8px;background:none}
-.knopf{min-height:48px;padding:0 18px;border:1px solid #59616c;border-radius:8px;font-weight:600}#open{background:var(--text);border-color:var(--text);color:#060809}#open:disabled{opacity:.5}
-.keep{display:flex;align-items:center;gap:10px;min-height:48px}.keep input{width:20px;height:20px;accent-color:var(--mint)}#msg{min-height:24px}
+#lock{margin-top:32px}#lock>div{display:flex;gap:8px;margin-top:8px}#pw{flex:1;min-width:0;height:48px;padding:0 14px;border:1px solid #7D7061;border-radius:8px;background:none}
+.knopf{min-height:48px;padding:0 18px;border:1px solid #7D7061;border-radius:8px;font-weight:600}#open{background:var(--text);border-color:var(--text);color:#15120F}#open:disabled{opacity:.5}
+.keep{display:flex;align-items:center;gap:10px;min-height:48px}.keep input{width:20px;height:20px;accent-color:var(--erh)}#msg{min-height:24px}
 
 /* Heute */
-.ring{position:relative;max-width:320px;margin:8px auto 0}.ring svg{width:100%}.ring div{position:absolute;inset:0 0 6%;display:grid;align-content:center;justify-items:center;gap:8px;text-align:center}
-.ring .gross{font-size:72px;position:relative}.ring .gross small{font-size:16px;letter-spacing:0;margin:0;position:absolute;left:calc(100% + 6px);bottom:9px}.ring.dauer .gross{font-size:56px}.ring.dauer .gross small{position:static;font-size:22px;margin:0 .22em 0 .14em}.ring.dauer .gross small:last-child{margin-right:0}
-.ring p{font-size:14px;color:var(--rc)}.ohne{padding:32px 0 8px;text-align:center}.ohne .gross{margin:8px 0}
+.halle{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px;border-bottom:3px solid var(--linie)}.bg{position:relative;display:block;width:100%;text-align:center}.bg svg{width:100%}
+.bg>span{position:absolute;inset:26% 0 0;display:grid;align-content:center;justify-items:center;line-height:1.15}.bg b{font-size:clamp(22px,7vw,30px);letter-spacing:-.04em;white-space:nowrap}.bg em{font-style:normal;font-size:12px;color:var(--text2);line-height:16px}
+.namen{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center;font-size:14px;font-weight:600;margin:10px 0 20px}.namen small{display:block;font-size:12px;font-weight:400;color:var(--text2);line-height:16px}
+.tor{width:min(230px,66vw);margin:8px auto 0;border-bottom:3px solid var(--linie)}.tor .bg b{font-size:68px;line-height:1}.tor .bg.lang b{font-size:40px}.tor .bg em{font-size:14px;line-height:20px}.tor+p{text-align:center;margin:16px auto 0;max-width:34em}
+.karte{display:block;width:100%;text-align:left;background:var(--fl);border-radius:6px;padding:16px;margin-top:12px}.karte .zk{padding:0}.karte .zk b{font-size:20px;white-space:nowrap}.karte svg.voll{margin-top:12px}h2.ab{margin-top:36px}
+.band{display:flex;height:28px;margin:14px 0 8px;gap:1px}.band i{height:100%;border-radius:1px}.enden{display:flex;justify-content:space-between;font-size:13px;color:var(--text2)}
+.teil{margin-top:14px}.teil div:first-child{display:flex;justify-content:space-between;font-size:15px}.teil span{color:var(--text2)}
+.spur{position:relative;height:10px;border-radius:2px;background:var(--linie);margin:2px 0}.spur i{position:absolute;inset:0 33.3%;background:#6B5E4E}.spur u{position:absolute;top:-4px;width:4px;height:18px;margin-left:-2px;border-radius:2px;background:var(--text)}
+#ver .zeile{grid-template-columns:minmax(114px,1fr) minmax(36px,100px) 116px}
+.nacht{display:grid;grid-template-columns:28px 1fr 96px;gap:10px;align-items:center;min-height:32px;font-size:13px;color:var(--text2)}.nacht div{position:relative;height:12px;background:linear-gradient(var(--linie),var(--linie)) center/100% 1px no-repeat}.nacht i{position:absolute;inset-block:0;border-radius:2px;background:#6E5560}.nacht span:last-child{text-align:right;white-space:nowrap}.nacht.an{color:var(--text);font-weight:600}.nacht.an i{background:var(--rhy)}
+dialog{width:min(380px,calc(100vw - 24px));border:0;border-radius:8px;background:var(--fl);color:var(--text);padding:12px}dialog::backdrop{background:#000a}.monat{display:flex;justify-content:space-between;align-items:center}.monat button{width:44px;height:44px;display:grid;place-items:center}.monat button:disabled{opacity:.3}
+.kal{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:12px;color:var(--text2)}.kal button{height:46px;font-size:15px;color:var(--text);border-radius:4px}.kal button:disabled{color:#776b5d;cursor:default}.kal button[aria-pressed=true]{background:#453B31;font-weight:700}.kal i{display:block;width:26px;height:4px;margin:3px auto 0;background:var(--linie)}.kal i i{margin:0;width:var(--w);background:var(--f)}dialog p{margin:10px 6px 4px}
 #satz{text-align:center;max-width:34em;margin:0 auto}
 .zwei{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:32px}.zwei b{display:block;font-size:28px;line-height:36px;letter-spacing:-.025em}.zwei b small{font-size:16px;font-weight:400;color:var(--text2);letter-spacing:0}
 .bar{height:4px;border-radius:2px;background:var(--linie);margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;border-radius:2px;background:var(--f)}
@@ -66,35 +75,34 @@ main{max-width:560px;margin:auto;padding:8px 20px calc(92px + env(safe-area-inse
 
 /* Schlaf */
 .oben{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 16px;margin-top:8px}.neben{text-align:right;font-size:14px;color:var(--text2);line-height:20px;margin-left:auto}.neben b{display:block;font-size:20px;line-height:28px;color:var(--a);white-space:nowrap}
-.unter{margin-top:12px}#schlaf{--a:var(--lav)}#sv{flex-direction:column}body[data-v=schlaf] #sv{display:flex}
+.unter{margin-top:12px}#schlaf{--a:var(--schl)}#sv{flex-direction:column}body[data-v=schlaf] #sv{display:flex}
 .lese{min-height:24px;margin-top:28px;font-size:14px;color:var(--text2)}.lese b{color:var(--text);font-weight:600}
 #hyp,#tr,#pk{touch-action:pan-y}#pk{margin-top:8px}.puls{margin-top:32px}.puls .lese{margin-top:12px}.drei{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.drei b{display:block;font-size:20px;line-height:28px}.drei small{font-size:14px;font-weight:400;color:var(--text2)}.puls .klein.unter{margin-top:16px}#hyp{margin-top:8px}
-.ph{list-style:none;margin-top:12px}.ph li{display:grid;grid-template-columns:8px 1fr auto 104px;gap:12px;align-items:center;min-height:44px}.ph i{width:8px;height:8px;border-radius:50%}.ph span{color:var(--text2);font-size:14px}
-.woche{background:#181924;border-radius:16px;padding:20px 16px 12px;margin-top:32px}.woche>div:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.woche b{font-size:22px;letter-spacing:-.02em;white-space:nowrap}
-.saeulen{position:relative;display:grid;grid-template-columns:repeat(7,1fr);height:148px;margin:20px 46px 0 0}.saeulen button,.saeulen>span{position:relative;height:100%}.saeulen i{position:absolute;bottom:32px;left:50%;width:16px;margin-left:-8px;border-radius:4px;background:#5A5478;height:calc((100% - 32px)*var(--h))}.saeulen [aria-pressed=true] i{background:var(--lav)}
+.ph{list-style:none;margin-top:12px}.ph button{display:grid;width:calc(100% + 16px);margin:0 -8px;padding:4px 8px;border-radius:4px;text-align:left;grid-template-columns:8px 1fr auto 92px;gap:12px;align-items:center;min-height:52px}.ph button[aria-pressed=true]{background:#332C25}.ph small{display:block;font-size:12px;line-height:16px;color:var(--text2)}.ph i{width:8px;height:8px;border-radius:50%}.ph span{color:var(--text2);font-size:14px}
+.woche{background:var(--fl);border-radius:6px;padding:16px 16px 12px;margin-top:32px}.woche>div:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.woche b{font-size:22px;letter-spacing:-.02em;white-space:nowrap}
+.saeulen{position:relative;display:grid;grid-template-columns:repeat(7,1fr);height:148px;margin:20px 46px 0 0}.saeulen button,.saeulen>span{position:relative;height:100%}.saeulen i{position:absolute;bottom:32px;left:50%;width:16px;margin-left:-8px;border-radius:4px;background:#5B608A;height:calc((100% - 32px)*var(--h))}.saeulen [aria-pressed=true] i{background:var(--schl)}
 .saeulen u{position:absolute;inset:auto 0 0;height:28px;line-height:28px;text-align:center;text-decoration:none;font-size:12px;color:var(--text2)}.saeulen [aria-pressed=true] u{color:var(--text);font-weight:600}
-.ziel{position:absolute;pointer-events:none;left:0;right:0;bottom:calc(32px + (100% - 32px)*var(--h));border-top:1px solid var(--lav)}.ziel em{position:absolute;left:calc(100% + 6px);bottom:-14px;width:40px;font-style:normal;font-size:11px;line-height:14px;color:var(--lav)}
+.ziel{position:absolute;pointer-events:none;left:0;right:0;bottom:calc(32px + (100% - 32px)*var(--h));border-top:1px solid var(--schl)}.ziel em{position:absolute;left:calc(100% + 6px);bottom:-14px;width:40px;font-style:normal;font-size:11px;line-height:14px;color:var(--schl)}
 
 /* Trends */
-#trends{--a:var(--orange)}#tt{color:var(--orange)}
-.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;margin-top:24px;padding:2px;border-radius:8px;background:#15181B}.seg button{min-height:44px;border-radius:6px;font-size:14px;font-weight:600;color:var(--text2)}.seg [aria-pressed=true]{background:#34383D;color:var(--text)}
+#tt{color:var(--a)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;margin-top:24px;padding:2px;border-radius:8px;background:#211D18}.seg button{min-height:44px;border-radius:6px;font-size:14px;font-weight:600;color:var(--text2)}.seg [aria-pressed=true]{background:#453B31;color:var(--text)}
 #plot .lese{margin-top:16px}#tl{margin-top:12px}
 #weitere .zeile{grid-template-columns:minmax(0,1fr) auto minmax(80px,auto);min-height:56px}#weitere .zeile span:last-child{text-align:right;color:var(--text2);font-size:15px;white-space:nowrap}
 .block{margin-top:48px}.block h2{padding-bottom:12px}
-.wd>div{display:grid;grid-template-columns:28px 1fr 96px;gap:12px;align-items:center;min-height:36px;font-size:15px}.wd .bar{margin:0;--f:#59616c}.wd span:last-child{text-align:right;white-space:nowrap}.wd .best .bar{--f:var(--text)}.wd .best{font-weight:600}
+.wd>div{display:grid;grid-template-columns:28px 1fr 96px;gap:12px;align-items:center;min-height:36px;font-size:15px}.wd .bar{margin:0;--f:#7D7061}.wd span:last-child{text-align:right;white-space:nowrap}.wd .best .bar{--f:var(--text)}.wd .best{font-weight:600}
 .wd+p{margin-top:8px}table{width:100%;border-collapse:collapse;font-size:14px}th{font-weight:400;font-size:12px;color:var(--text2)}th,td{text-align:right;padding:12px 0 12px 6px;border-top:1px solid var(--linie);white-space:nowrap}th{border:0}th:first-child,td:first-child{text-align:left;padding-left:0}
 
 /* Mehr */
 .reihe{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;border-top:1px solid var(--linie)}.reihe span:last-child{text-align:right;color:var(--text2)}
-select{height:44px;padding:0 12px;border:1px solid #59616c;border-radius:8px;background:var(--bg)}
+select{height:44px;padding:0 12px;border:1px solid #7D7061;border-radius:8px;background:var(--bg)}
 #mehr .block:first-child{margin-top:8px}#mehr .klein+.klein{margin-top:8px}#fuss{margin-top:48px}#fuss .klein{margin-bottom:20px}#fuss a{display:inline-block;padding:10px 0}
 
-@media(max-width:359px){.marke span{display:none}#date{min-width:86px}.ring .gross{font-size:64px}.ph li{grid-template-columns:8px 1fr auto 92px}.zeile{grid-template-columns:minmax(0,1fr) 48px 90px;gap:8px}.zeile>span,#weitere .zeile>span{font-size:15px}#weitere .zeile{grid-template-columns:minmax(0,1fr) auto 78px}.spark{width:48px}table{font-size:13px}}
+@media(max-width:359px){#ver .zeile{grid-template-columns:110px minmax(30px,1fr) 88px}.marke span{display:none}#date{min-width:86px}.ring .gross{font-size:64px}.ph button{gap:8px;grid-template-columns:8px 1fr auto 84px}.zeile{grid-template-columns:minmax(0,1fr) 48px 90px;gap:8px}.zeile>span,#weitere .zeile>span{font-size:15px}#weitere .zeile{grid-template-columns:minmax(0,1fr) auto 78px}.spark{width:48px}table{font-size:13px}}
 /* Computer: links die Übersicht, rechts immer der Verlauf */
 @media(min-width:1000px){
   header{padding-inline:40px}.kopf{max-width:1160px;margin:auto;height:80px}
   nav{position:sticky;top:80px;padding:0 40px}nav>div{max-width:1160px;border:0;border-bottom:1px solid var(--linie);display:flex;gap:32px}nav button{min-height:48px;display:flex;align-items:center;gap:8px;font-size:14px}nav .ico{width:20px;height:20px}nav [data-v=trends]{display:none}
-  body[data-v]{--bg:#060809}
   main{max-width:1240px;padding:32px 40px 80px}
   body:not(.blank) #flaeche{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:80px}body:not(.blank) #trends{display:block;grid-column:2;grid-row:1}#links{grid-column:1;grid-row:1}
   #hinweis{margin-bottom:32px}.gross{font-size:72px}
@@ -103,10 +111,11 @@ select{height:44px;padding:0 12px;border:1px solid #59616c;border-radius:8px;bac
 </head>
 <body class="blank" data-v="heute">
 <header><div class="kopf"><div class="marke"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 13h5l3-8 5 14 3-6h6"/></svg><h1 class="sr">Stoa</h1><span aria-hidden="true">Stoa</span></div>
-  <div class="tag"><button id="prev" aria-label="Tag zurück"><svg class="ico" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg></button><span id="date" aria-live="polite"></span><button id="next" aria-label="Tag vor"><svg class="ico" viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></svg></button></div>
+  <div class="tag"><button id="prev" aria-label="Tag zurück"><svg class="ico" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg></button><button id="kalauf" aria-haspopup="dialog" style="width:auto"><span id="date" aria-live="polite"></span></button><button id="next" aria-label="Tag vor"><svg class="ico" viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></svg></button></div>
   <div id="stand"></div></div></header>
 <nav aria-label="Bereiche"><div id="nav">
   <button data-v="heute"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Heute</button>
+  <button data-v="erholung"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.500h18M6 20v-8a6 6 0 0 1 12 0v8M10 20v-7a2 2 0 0 1 4 0v7"/></svg>Erholung</button>
   <button data-v="schlaf"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 10 4a7 7 0 0 0 10 10.5z"/></svg>Schlaf</button>
   <button data-v="trends"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-5M9.3 20v-9M14.6 20V8M20 20V4"/></svg>Trends</button>
   <button data-v="mehr"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg>Mehr</button>
@@ -118,13 +127,15 @@ select{height:44px;padding:0 12px;border:1px solid #59616c;border-radius:8px;bac
 <p id="hinweis" hidden></p>
 <div id="flaeche">
 <div id="links">
-  <section class="v" id="heute"><div id="haupt"></div><p class="klein" id="satz"></p><div class="zwei" id="zwei"></div>
+  <section class="v" id="heute"><div id="haupt"></div><p class="klein" id="satz"></p><div id="kurz"></div>
     <div class="zeilen"><div class="zk"><h2 class="rub">Vitalwerte</h2><span>7 Tage, ± zum 30-Tage-Ø</span></div><div id="vit"></div></div></section>
+  <section class="v" id="erholung"><div id="ev"></div></section>
   <section class="v" id="schlaf"><div id="sv"></div></section>
   <section class="v" id="mehr">
     <div class="block"><h2 class="rub">Schlafziel</h2><div class="reihe"><label for="ziel">Ziel pro Nacht</label><select id="ziel"></select></div><p class="klein">Gilt nur auf diesem Gerät. Der Erholungswert rechnet unabhängig davon mit 8 Stunden.</p></div>
     <div class="block"><h2 class="rub">Daten</h2><div class="reihe"><span>Letzter Abruf</span><span id="abruf"></span></div><div class="reihe"><span>Neueste Nacht</span><span id="neu"></span></div><div class="reihe"><span>Verlauf seit</span><span id="seit"></span></div></div>
-    <div class="block"><h2 class="rub">Erholungswert</h2><p class="klein">Eine eigene Formel, nicht der Wert aus der Google-Health-App: 40 % HRV und 30 % Ruhepuls, jeweils verglichen mit deinen 30 Tagen davor, dazu 30 % Schlafdauer gemessen an 8 Stunden. Er erscheint, sobald aus diesen 30 Tagen mindestens 10 Nächte vorliegen.</p></div></section>
+    <div class="block"><h2 class="rub">Erholungswert</h2><p class="klein">Eine eigene Formel, nicht der Wert aus der Google-Health-App: 40 % HRV und 30 % Ruhepuls, jeweils verglichen mit deinen 30 Tagen davor, dazu 30 % Schlafdauer gemessen an 8 Stunden. Er erscheint, sobald aus diesen 30 Tagen mindestens 10 Nächte vorliegen.</p></div>
+    <div class="block"><h2 class="rub">Rhythmus</h2><p class="klein">So viele Minuten lagen Einschlafen und Aufwachen im Schnitt neben deinen üblichen Zeiten der 14 Tage davor. Je kleiner die Zahl, desto voller der Bogen. Ab 2 Stunden Abweichung ist er leer. Der Wert erscheint nach 4 Nächten.</p></div></section>
   <section class="v" id="fuss"><p class="klein"><span id="demo" hidden>Alle Zahlen sind Beispieldaten. </span>Die App ersetzt keine ärztliche Beurteilung. <br><a href="datenschutz.html">Datenschutz</a></p><button class="knopf" id="out" hidden>Auf diesem Gerät sperren</button></section>
 </div>
 <section class="v" id="trends"><h2 class="rub" id="tt" tabindex="-1"></h2><div class="oben"><div class="gross" id="tw"></div><div class="neben" id="td"></div></div>
@@ -136,6 +147,7 @@ select{height:44px;padding:0 12px;border:1px solid #59616c;border-radius:8px;bac
 </section>
 </div>
 </main>
+<dialog id="kal" aria-label="Tag auswählen"><div class="monat"><button id="kz" aria-label="Monat zurück"><svg class="ico" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg></button><b id="kn" aria-live="polite"></b><button id="kv" aria-label="Monat vor"><svg class="ico" viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></svg></button></div><div class="kal" id="kt"></div><p class="klein">Der Strich zeigt die Erholung, ohne Erholungswert den Schlaf gemessen an 8 Stunden.</p><button class="knopf" id="kx" style="width:100%;margin-top:8px">Schließen</button></dialog>
 <script>
 (async()=>{
 const $=i=>document.getElementById(i),C=(v,a,b)=>Math.max(a,Math.min(b,v)),avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
@@ -181,21 +193,24 @@ if(!TOT){note('Noch keine Nacht aufgezeichnet','Trag dein Fitbit Air beim Schlaf
 const BASE=10,before=(i,k)=>vals(D.slice(Math.max(0,i-30),i),k);
 D.forEach((x,i)=>{const h=before(i,'hrv'),r=before(i,'rhr'),f=z=>C(65+z*18,0,100);
   x.need=Math.max(0,BASE-Math.min(h.length,r.length));
-  x.rec=x.need||x.hrv==null||x.rhr==null||x.sleep==null?null:Math.round(.4*f((x.hrv-avg(h))/sd(h))+.3*f((avg(r)-x.rhr)/sd(r))+.3*Math.min(100,x.sleep/4.8))});
+  x.teil=x.need||x.hrv==null||x.rhr==null||x.sleep==null?null:[.4*f((x.hrv-avg(h))/sd(h)),.3*f((avg(r)-x.rhr)/sd(r)),.3*Math.min(100,x.sleep/4.8)];x.rec=x.teil&&Math.round(x.teil[0]+x.teil[1]+x.teil[2]);
+  const n=D.slice(Math.max(0,i-14),i).filter(y=>y.sleep!=null);x.eff=x.sleep!=null&&x.len?x.sleep/x.len*100:null;
+  x.rhy=x.sleep==null||n.length<4?null:(Math.abs(x.bed-avg(n.map(y=>y.bed)))+Math.abs(x.bed+x.len-avg(n.map(y=>y.bed+y.len))))/2});
 
 document.body.classList.remove('blank');
 
 /* Messwerte: v liefert Zahl und Einheit in Teilen, d die Nachkommastellen, st mögliche Achsenschritte */
 const zt=m=>{m=Math.round(m);const h=Math.floor(m/60),r=m%60;return h?r?[[h,'h'],[r,'min']]:[[h,'h']]:[[r,'min']]};
-const M={rec:{n:'Erholung',l:'Erholung',u:'Pkt.',d:0,st:[5,10,20,50]},sleep:{n:'Schlafdauer',l:'Schlafdauer',d:0,st:[30,60,120,240],f:'#B4A1FF'},hrv:{n:'HRV',l:'Herzfrequenzvariabilität',u:'ms',d:0,st:[5,10,20,50],f:'#62EFBF'},rhr:{n:'Ruhepuls',l:'Ruhepuls',u:'/min',d:0,st:[2,5,10,20],f:'#F3F5F7'},
- br:{n:'Atemfrequenz',l:'Atemfrequenz',u:'/min',d:1,st:[.5,1,2,5],f:'#71BFEA'},ox:{n:'Sauerstoff',l:'Sauerstoffsättigung',u:'%',d:1,st:[.5,1,2,5],f:'#9CA5B1'},te:{n:'Hauttemperatur',l:'Hauttemperatur',u:'°C',d:1,st:[.2,.5,1,2],f:'#9CA5B1',s:1}};
+const M={rec:{n:'Erholung',l:'Erholung',u:'Pkt.',d:0,st:[5,10,20,50],f:'#F2A65A'},sleep:{n:'Schlafdauer',l:'Schlafdauer',d:0,st:[30,60,120,240],f:'#9DAAFF'},hrv:{n:'HRV',l:'Herzfrequenzvariabilität',u:'ms',d:0,st:[5,10,20,50],f:'#F2A65A'},rhr:{n:'Ruhepuls',l:'Ruhepuls',u:'/min',d:0,st:[2,5,10,20],f:'#F7CE9B'},
+ br:{n:'Atemfrequenz',l:'Atemfrequenz',u:'/min',d:1,st:[.5,1,2,5],f:'#8CC7C0'},ox:{n:'Sauerstoff',l:'Sauerstoffsättigung',u:'%',d:1,st:[.5,1,2,5],f:'#CBBBA6'},te:{n:'Hauttemperatur',l:'Hauttemperatur',u:'°C',d:1,st:[.2,.5,1,2],f:'#CBBBA6',s:1},
+ eff:{n:'Schlafeffizienz',l:'Schlafeffizienz',u:'%',d:0,st:[2,5,10,20],f:'#9DAAFF'},rhy:{n:'Rhythmus',l:'Abweichung vom Rhythmus',u:'min',d:0,st:[10,20,60,120],f:'#E98BA5'}};
 const rd=(k,v)=>+v.toFixed(M[k].d),sg=(v,t)=>(v>0?'+':v<0?'−':'±')+t;
 const tl=(k,v)=>{if(v==null)return[['–','']];v=rd(k,v);return k=='sleep'?zt(v):[[M[k].s?sg(v,de(Math.abs(v),1)):de(v,M[k].d),M[k].u]]};
 const txt=(k,v)=>tl(k,v).map(p=>p.join(' ')).join(' ').trim(),html=(k,v)=>tl(k,v).map(([a,b])=>`${a}${b?` <em>${b}</em>`:''}`).join(' '),big=(k,v)=>tl(k,v).map(([a,b])=>a+(b?`<small>${b}</small>`:'')).join('');
 const dif=(k,a,b)=>{const d=rd(k,rd(k,a)-rd(k,b));return sg(d,k=='sleep'?txt(k,Math.abs(d)):de(Math.abs(d),M[k].d)+' '+M[k].u)};
 /* Mittel der n Tage vor Tag i. Zu wenige Werte ergeben keinen Vergleich. */
 const mit=(i,k,n)=>{const a=vals(D.slice(Math.max(0,i-n),i),k);return a.length<(n<10?4:BASE)?null:avg(a)};
-const lang={weekday:'short',day:'numeric',month:'short'},grund=(x,k)=>x[k]!=null?'':k=='rec'?(x.need?`ab ${BASE} Nächten Vergleich`:'HRV, Ruhepuls oder Schlaf fehlt'):x.sleep==null?'keine Nacht aufgezeichnet':'nicht gemessen';
+const lang={weekday:'short',day:'numeric',month:'short'},grund=(x,k)=>x[k]!=null?'':k=='rec'?(x.need?`ab ${BASE} Nächten Vergleich`:'HRV, Ruhepuls oder Schlaf fehlt'):x.sleep==null?'keine Nacht aufgezeichnet':k=='rhy'?'ab 4 Nächten':'nicht gemessen';
 
 let cur=TOT-1,met='hrv',rng=30,hov=null,seg=null,ziel=480;
 try{const z=localStorage.getItem('ziel');if(z!=null)ziel=+z}catch{}
@@ -203,9 +218,19 @@ const RN=[[7,'7 T','7 Tage'],[30,'30 T','30 Tage'],[90,'90 T','90 Tage'],[365,'1
 rng=Math.min(rng,RN.at(-1)[0]);if(D[cur].hrv==null)met='sleep';
 const wd=x=>`${day(x.d,{weekday:'long',day:'numeric',month:'long'})}`,von=x=>`${clock(x.bed)} – ${clock(x.bed+x.len)}`;
 
-/* Ring: 100 Striche auf 270 Grad */
-function ring(n,f){let o='';for(let i=0;i<100;i++){const a=(-225+i*270/99)*Math.PI/180,z=i%10==0||i==99,r=z?115:118;o+=`<path d="M${(140+Math.cos(a)*r).toFixed(1)} ${(140+Math.sin(a)*r).toFixed(1)}L${(140+Math.cos(a)*134).toFixed(1)} ${(140+Math.sin(a)*134).toFixed(1)}" stroke="${i<n?f:'#30363D'}" stroke-width="${z?3:2}"/>`}
-  return`<svg viewBox="0 0 280 244" stroke-linecap="round" aria-hidden="true">${o}</svg>`}
+/* Torbogen: der Wert wandert vom linken Fuß über den Scheitel zum rechten */
+const bogen=(p,f,t)=>`<svg viewBox="0 0 100 124" fill="none" stroke-width="7" aria-hidden="true"><path d="M8 124V50a42 42 0 0 1 84 0V124" stroke="#3A332B"/>${p>0?`<path d="M8 124V50a42 42 0 0 1 84 0V124" stroke="${f}" pathLength="100" stroke-dasharray="${Math.min(100,p)} 200"/>`:''}</svg><span>${t}</span>`;
+/* Üblicher Bereich: Mittel ± eine Standardabweichung der 30 Tage davor */
+const norm=(i,f)=>{const a=D.slice(Math.max(0,i-30),i).map(f).filter(v=>v!=null);if(a.length<BASE)return null;const m=avg(a),s=sd(a);return[m-s,m+s,m,s]};
+const nb=(k,v)=>tl(k,v)[0][0];
+function woche(k){const m=M[k],a=Array.from({length:7},(_,i)=>D[cur-6+i]?.[k]??null),v=a.filter(z=>z!=null),mi=mit(cur,k,30);
+  const lo=Math.min(...v),hi=Math.max(...v),sp=Math.max(hi-lo,m.st[0]),X=i=>22+i*51,Y=z=>78-(z-lo+(sp-hi+lo)/2)/sp*46;let o='';
+  a.forEach((z,i)=>{const d=new Date(D[cur].d);d.setDate(d.getDate()-6+i);const an=i==6,s=an?'style="fill:#F6F0E7;font-weight:700"':'';
+    o+=`<text x="${X(i)}" y="122" text-anchor="middle" ${s}>${day(d,{weekday:'short'}).replace('.','')}</text>`;
+    if(z==null)o+=`<text x="${X(i)}" y="64" text-anchor="middle">–</text>`;
+    else o+=`<path d="M${X(i)} ${Y(z).toFixed(1)}V102" stroke="${m.f}" stroke-opacity="${an?1:.4}" stroke-width="3"/><rect x="${X(i)-6}" y="${(Y(z)-3).toFixed(1)}" width="12" height="6" rx="1" fill="${m.f}" fill-opacity="${an?1:.6}"/><text x="${X(i)}" y="${(Y(z)-10).toFixed(1)}" text-anchor="middle" ${s}>${nb(k,z)}</text>`});
+  return`<button class="karte" data-k="${k}" aria-label="${m.l}, letzte 7 Tage: ${a.map(z=>z==null?'kein Wert':txt(k,z)).join(', ')}. Verlauf öffnen"><span class="zk"><strong>${m.n}</strong><span>${mi==null?m.u:'30-Tage-Ø '+txt(k,mi)}</span></span><svg class="voll" viewBox="0 0 350 128" aria-hidden="true"><path d="M0 102H350" stroke="#3A332B"/>${v.length?o:'<text x="175" y="60" text-anchor="middle">Keine Werte in dieser Woche</text>'}</svg></button>`}
+
 function spark(k){const a=Array.from({length:7},(_,i)=>D[cur-6+i]?.[k]??null),v=a.filter(z=>z!=null);if(!v.length)return'<svg class="spark" aria-hidden="true"></svg>';
   const lo=Math.min(...v),sp=Math.max(Math.max(...v)-lo,M[k].st[0]),X=i=>4+i*64/6,Y=z=>26-(z-lo+(sp-(Math.max(...v)-lo))/2)/sp*20;
   const f=M[k].f;let o=`<path d="${a.map((z,i)=>z==null?'':(a[i-1]!=null?'L':'M')+X(i).toFixed(1)+' '+Y(z).toFixed(1)).join('')}" fill="none" stroke="${f}" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>`;
@@ -214,43 +239,58 @@ function spark(k){const a=Array.from({length:7},(_,i)=>D[cur-6+i]?.[k]??null),v=
 function heute(){
   const x=D[cur],has=x.sleep!=null,dl=k=>{if(x[k]==null)return grund(x,k);const m=mit(cur,k,30);return m==null?'noch kein Vergleich':dif(k,x[k],m)};
   const pz=ziel&&has?Math.round(x.sleep/ziel*100):null,r=x.rec!=null;
-  if(r){const m=mit(cur,'rec',30);$('haupt').innerHTML=`<div class="ring" style="--rc:var(--mint)">${ring(x.rec,'#62EFBF')}<div><h2 class="rub">Erholung</h2><span class="gross">${x.rec}<small>/100</small></span><p>${m==null?'noch kein 30-Tage-Ø':dif('rec',x.rec,m)+' zum 30-Tage-Ø'}</p></div></div>`}
-  else if(pz!=null)$('haupt').innerHTML=`<div class="ring dauer" style="--rc:var(--lav)">${ring(pz,'#B4A1FF')}<div><h2 class="rub">Schlafdauer</h2><span class="gross">${big('sleep',x.sleep)}</span><p>${pz} % von ${txt('sleep',ziel)}</p></div></div>`;
-  else $('haupt').innerHTML=`<div class="ohne"><h2 class="rub">Schlafdauer</h2><div class="gross">${big('sleep',x.sleep)}</div></div>`;
+  const b=(v,n,p,f,t,s)=>[`<button class="bg" data-go="${v}" aria-label="${n}: ${t.replace(/<[^>]+>/g,' ')} ${s}. Details öffnen">${bogen(p,f,t)}</button>`,`<div>${n}<small>${s}</small></div>`],mr=mit(cur,'rec',30);
+  const B=[b('erholung','Erholung',x.rec??0,'#F2A65A',`<b>${x.rec??'–'}</b><em>${r?'von 100':''}</em>`,r?(mr==null?'noch kein Ø':'Ø '+de(mr)):x.need?`noch ${nn(x.need,'Nacht','Nächte')}`:'Wert fehlt'),
+    b('schlaf','Schlaf',pz??0,'#9DAAFF',`<b>${has?hm(x.sleep):'–'}</b><em>${has?'Std.':''}</em>`,pz==null?(has?'ohne Ziel':'keine Nacht'):pz+' % vom Ziel'),
+    b('schlaf','Rhythmus',x.rhy==null?0:C(100-x.rhy/1.2,2,100),'#E98BA5',`<b>${x.rhy==null?'–':'±'+Math.round(x.rhy)}</b><em>${x.rhy==null?'':'min'}</em>`,x.rhy==null?(has?'ab 4 Nächten':'keine Nacht'):'neben üblich')];
+  $('haupt').innerHTML=`<div class="halle">${B.map(q=>q[0]).join('')}</div><div class="namen" aria-hidden="true">${B.map(q=>q[1]).join('')}</div>`;
   $('satz').textContent=!has?'Keine Nacht aufgezeichnet. Vielleicht war das Band nicht am Arm oder noch nicht synchronisiert.'
     :r?['Stark erholt. Ein guter Tag für hartes Training.','Solide erholt. Normales Training passt.','Wenig erholt. Ein ruhiger Tag und ein früher Abend passen.'][x.rec>=75?0:x.rec>=55?1:2]
     :x.need?(cur==TOT-1?`Der Erholungswert erscheint nach ${nn(x.need,'weiteren Nacht','weiteren Nächten')}.`:'Für diese Nacht gab es noch keine Vergleichsbasis für den Erholungswert.'):`Kein Erholungswert: ${x.hrv==null?'Die HRV':'Der Ruhepuls'} fehlt für diese Nacht.`;
-  const ph=(i,n)=>`<div><span class="klein">${n}</span><b>${x.ph?html('sleep',x.ph[i]).replaceAll('em>','small>'):'–'}</b><span class="klein">${x.ph?Math.round(x.ph[i]/x.len*100)+' % der Nacht':'keine Phasen erkannt'}</span></div>`;
-  show('zwei',has);$('zwei').innerHTML=(r?pz==null?ph(1,'REM'):`<div><span class="klein">Schlafziel ${txt('sleep',ziel)}</span><b>${pz} <small>%</small></b><div class="bar" style="--f:var(--lav)"><i style="width:${Math.min(100,pz)}%"></i></div></div>`:ph(1,'REM'))+ph(3,'Tiefschlaf');
+  show('kurz',has);$('kurz').innerHTML=has?`<button class="karte" data-go="schlaf" aria-label="Letzte Nacht: ${txt('sleep',x.sleep)}, ${von(x)} Uhr. Details öffnen"><span class="zk"><strong>Die Nacht</strong><b>${txt('sleep',x.sleep)}</b></span><span class="band">${x.seg?x.seg.map(q=>`<i style="flex:${q[2]};background:${PH[q[0]][1]}"></i>`).join(''):'<i style="flex:1;background:#9DAAFF"></i>'}</span><span class="enden"><span>${clock(x.bed)}</span><span>${x.ph?`Tief ${hm(x.ph[3])} · REM ${hm(x.ph[1])}`:'ohne Schlafphasen'}</span><span>${clock(x.bed+x.len)}</span></span></button>`:'';
   $('vit').innerHTML=['hrv','rhr','sleep','br','ox','te'].map(k=>`<button class="zeile" data-k="${k}" aria-label="${M[k].n}: ${txt(k,x[k])}, ${dl(k)}. Verlauf öffnen"><span>${M[k].n}</span>${spark(k)}<b>${html(k,x[k])}<small>${dl(k)}</small></b></button>`).join('');
 }
 
+/* Erholung */
+const PH=[['Wach','#E7D8BF'],['REM','#D9BDF5'],['Leicht','#8C9AF0'],['Tief','#5468D8']];
+function erholung(){const x=D[cur],r=x.rec!=null,m=mit(cur,'rec',30);
+  let o=`<div class="tor"><div class="bg">${bogen(x.rec??0,'#F2A65A',`<b>${x.rec??'–'}</b><em>${r?'von 100':''}</em>`)}</div></div><p class="klein">${$('satz').textContent}${r&&m!=null?` ${dif('rec',x.rec,m)} zum 30-Tage-Ø.`:''}</p>`;
+  if(x.teil)o+=`<div class="karte"><h2 class="rub">So entsteht der Wert</h2>${[['HRV',40,'hrv'],['Ruhepuls',30,'rhr'],['Schlafdauer',30,'sleep']].map(([n,g,k],i)=>`<div class="teil"><div><span style="color:var(--text)">${n} <span>${txt(k,x[k])}</span></span><span>${Math.round(x.teil[i])} von ${g}</span></div><div class="bar" style="--f:var(--erh)"><i style="width:${x.teil[i]/g*100}%"></i></div></div>`).join('')}</div>`;
+  o+=`<div class="zeilen"><div class="zk"><h2 class="rub">Normal für dich?</h2><span>heller Bereich = üblich</span></div><div id="ver">${['hrv','rhr','br','ox','te'].map(k=>{const q=norm(cur,y=>y[k]),v=x[k],t=v==null?grund(x,k):!q?`ab ${BASE} Nächten`:`üblich ${nb(k,q[0])} bis ${nb(k,q[1])}`;
+    return`<button class="zeile" data-k="${k}" aria-label="${M[k].n}: ${txt(k,v)}, ${t}. Verlauf öffnen"><span>${M[k].n}</span>${q&&v!=null?`<span class="spur"><i></i><u style="left:${C(50+(v-q[2])/q[3]*16.67,1,99)}%"></u></span>`:'<span></span>'}<b>${html(k,v)}<small>${t}</small></b></button>`}).join('')}</div></div><h2 class="rub ab">Deine Woche</h2>`+['rec','hrv','rhr','br'].map(woche).join('');
+  $('ev').innerHTML=o}
+/* Regelmäßigkeit: sieben Nächte auf einer gemeinsamen Zeitachse */
+function rhythmus(){const w=Array.from({length:7},(_,i)=>D[cur-6+i]).filter(Boolean),n=w.filter(y=>y.sleep!=null),x=D[cur];if(!n.length)return'';
+  const a=Math.min(...n.map(y=>y.bed)),z=Math.max(...n.map(y=>y.bed+y.len)),p=t=>(t-a)/(z-a)*100;
+  return`<div class="karte"><div class="zk"><h2 class="rub">Rhythmus</h2><b>${x.rhy==null?'–':'± '+txt('rhy',x.rhy)}</b></div><p class="klein" style="margin-bottom:12px">${x.rhy==null?(x.sleep==null?'Keine Nacht aufgezeichnet.':'Der Vergleich beginnt nach 4 Nächten.'):'So weit lagen deine Zeiten neben den üblichen.'}</p>${w.map(y=>`<div class="nacht${y==x?' an':''}"><span>${day(y.d,{weekday:'short'}).replace('.','')}</span><div>${y.sleep==null?'':`<i style="left:${p(y.bed)}%;width:${p(y.bed+y.len)-p(y.bed)}%"></i>`}</div><span>${y.sleep==null?'–':von(y)}</span></div>`).join('')}</div>`}
+
 /* Schlaf */
-const PH=[['Wach','#FFC078'],['REM','#D3C7FF'],['Leicht','#9B87F5'],['Tief','#5B78F0']];
 function schlaf(){
   const x=D[cur],has=x.sleep!=null,m=mit(cur,'sleep',30),wach=x.ph?x.ph[0]:has?Math.max(0,x.len-x.sleep):0;seg=null;
-  let o=`<h2 class="rub" style="color:var(--lav)">Schlafdauer</h2><div class="oben"><div class="gross">${big('sleep',x.sleep)}</div>${ziel&&has?`<div class="neben"><b>${Math.round(x.sleep/ziel*100)} %</b>von ${txt('sleep',ziel)}</div>`:''}</div>
+  let o=`<h2 class="rub" style="color:var(--schl)">Schlafdauer</h2><div class="oben"><div class="gross">${big('sleep',x.sleep)}</div>${ziel&&has?`<div class="neben"><b>${Math.round(x.sleep/ziel*100)} %</b>von ${txt('sleep',ziel)}</div>`:''}</div>
   <p class="klein unter">${has?`${von(x)} · ${txt('sleep',wach)} wach<br>${m==null?'Noch kein 30-Tage-Vergleich':dif('sleep',x.sleep,m)+' zum 30-Tage-Ø'}`:'Keine Nacht aufgezeichnet. Vielleicht war das Band nicht am Arm oder noch nicht synchronisiert.'}</p>`;
   if(x.seg)o+=`<p class="lese" id="hl" aria-live="polite"></p><svg class="voll" id="hyp" tabindex="0" role="img" aria-label="Schlafphasen von ${von(x)} Uhr. ${PH.map((p,i)=>`${p[0]} ${txt('sleep',x.ph[i])}`).join(', ')}. Mit Pfeiltasten durch die Abschnitte gehen."></svg>
-  <ul class="ph">${PH.map((p,i)=>`<li><i style="background:${p[1]}"></i>${p[0]}<span>${Math.round(x.ph[i]/x.len*100)} %</span><b class="wert">${txt('sleep',x.ph[i])}</b></li>`).join('')}</ul>`;
+  <ul class="ph">${PH.map((p,i)=>{const q=norm(cur,y=>y.ph?.[i]);return`<li><button data-p="${i}" aria-pressed="${phs==i}"><i style="background:${p[1]}"></i><div>${p[0]}${q?`<small>üblich ${hm(Math.round(Math.max(0,q[0])))} bis ${hm(Math.round(q[1]))}</small>`:''}</div><span>${Math.round(x.ph[i]/x.len*100)} %</span><b class="wert">${txt('sleep',x.ph[i])}</b></button></li>`}).join('')}</ul>`;
+  if(x.seg)o+=`<p class="klein" style="margin-top:8px">Phase antippen, um sie im Diagramm${x.hr?' und in der Pulskurve':''} hervorzuheben.</p>`;
   const w=Array.from({length:7},(_,i)=>cur-6+i),v=w.map(n=>D[n]?.sleep).filter(z=>z!=null),mx=Math.max(ziel*1.06,...v,60)*1.04;
   const pu=puls0(x);if(x.seg)o+=pu;
   o+=`<div class="woche"><div><span>Schlafdauer<br><small class="klein">Ø ${v.length==7?'letzte 7 Nächte':v.length==1?'aus 1 Nacht':`aus ${v.length} von 7 Nächten`}</small></span><b>${txt('sleep',v.length?avg(v):null)}</b></div><div class="saeulen" role="group" aria-label="Letzte sieben Nächte">${ziel?`<div class="ziel" style="--h:${ziel/mx}"><em>Ziel<br>${txt('sleep',ziel)}</em></div>`:''}${w.map(n=>{const y=D[n],d=y?.d??new Date(D[0].d.getFullYear(),D[0].d.getMonth(),D[0].d.getDate()+n),b=`<i style="--h:${(y?.sleep??0)/mx}"></i><u>${y&&y.sleep==null?'–':day(d,{weekday:'short'}).replace('.','')}</u>`;
     return y?`<button data-n="${n}" aria-pressed="${n==cur}" aria-label="${wd(y)}: ${y.sleep==null?'keine Nacht aufgezeichnet':txt('sleep',y.sleep)}">${b}</button>`:`<span aria-hidden="true">${b}</span>`}).join('')}</div></div>`;
   if(has&&!x.seg)o+='<p class="klein unter">Für diese Nacht hat Fitbit keine Schlafphasen erkannt, nur die Dauer.</p>';
   if(!x.seg)o+=pu;
+  o+=rhythmus()+'<h2 class="rub ab">Deine Woche</h2>'+['eff','rhy'].map(woche).join('');
   $('sv').innerHTML=o;
   if(x.seg){const h=$('hyp');h.onpointerdown=h.onpointermove=e=>{const m=(e.clientX-h.getBoundingClientRect().left-HL)/(h.clientWidth-HL)*x.len,i=x.seg.findIndex(q=>m<q[1]+q[2]);wahl(i<0?x.seg.length-1:i)};h.onpointerleave=e=>{if(e.pointerType=='mouse')wahl(null)};
     h.onkeydown=e=>{const m={ArrowLeft:-1,ArrowRight:1}[e.key];if(m){e.preventDefault();wahl(C((seg??(m>0?-1:x.seg.length))+m,0,x.seg.length-1))}}}
   hyp();pulsInit();
 }
-const HL=48,wahl=i=>{if(i===seg)return;seg=i;hyp()};
+let phs=null;const HL=48,wahl=i=>{if(i===seg)return;seg=i;hyp()};
 const zeiten=(x,W)=>{const X=t=>HL+(t-x.bed)/x.len*(W-HL),z=[[x.bed,'start',HL],[x.bed+x.len,'end',W]];for(let t=Math.ceil(x.bed/120)*120;t<x.bed+x.len;t+=120)if(X(t)>HL+58&&X(t)<W-58)z.push([t,'middle',X(t)]);return z};
 function hyp(){
   const x=D[cur],el=$('hyp');if(!el||!el.clientWidth)return;const W=el.clientWidth,rh=44,H=204,X=m=>HL+m/x.len*(W-HL);let o='';
-  PH.forEach((p,i)=>o+=`<path d="M${HL} ${i*rh+16}H${W}" stroke="#272B31"/><text x="0" y="${i*rh+20}">${p[0]}</text>`);
-  x.seg.forEach((q,i)=>{const b=X(q[1]+q[2]),n=x.seg[i+1];if(n)o+=`<path d="M${b.toFixed(1)} ${Math.min(q[0],n[0])*rh+16}V${Math.max(q[0],n[0])*rh+16}" stroke="#565470"/>`});
-  x.seg.forEach((q,i)=>{const a=X(q[1]),b=X(q[1]+q[2]);o+=`<rect x="${a.toFixed(1)}" y="${q[0]*rh+4}" width="${Math.max(2,b-a).toFixed(1)}" height="24" rx="${Math.min(4,(b-a)/3).toFixed(1)}" fill="${PH[q[0]][1]}"${seg!=null&&seg!=i?' opacity=".4"':''}/>`});
+  PH.forEach((p,i)=>o+=`<path d="M${HL} ${i*rh+16}H${W}" stroke="#3A332B"/><text x="0" y="${i*rh+20}">${p[0]}</text>`);
+  x.seg.forEach((q,i)=>{const b=X(q[1]+q[2]),n=x.seg[i+1];if(n)o+=`<path d="M${b.toFixed(1)} ${Math.min(q[0],n[0])*rh+16}V${Math.max(q[0],n[0])*rh+16}" stroke="#6B5E4E"/>`});
+  x.seg.forEach((q,i)=>{const a=X(q[1]),b=X(q[1]+q[2]);o+=`<rect x="${a.toFixed(1)}" y="${q[0]*rh+4}" width="${Math.max(2,b-a).toFixed(1)}" height="24" rx="${Math.min(4,(b-a)/3).toFixed(1)}" fill="${PH[q[0]][1]}"${(seg!=null?seg!=i:phs!=null&&phs!=q[0])?' opacity=".25"':''}/>`});
   zeiten(x,W).forEach(([t,a,px])=>o+=`<text x="${px.toFixed(1)}" y="${H-6}" text-anchor="${a}">${clock(t)}</text>`);
   el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.setAttribute('height',H);el.innerHTML=o;const q=x.seg[seg];
   $('hl').innerHTML=q?`<b>${PH[q[0]][0]}</b> ${clock(x.bed+q[1])} – ${clock(x.bed+q[1]+q[2])} · ${txt('sleep',q[2])}`:'Abschnitt im Diagramm antippen';
@@ -277,22 +317,23 @@ function puls(){
   const x=D[cur],el=$('pk');PK=null;if(!el||!el.clientWidth)return;const W=el.clientWidth,H=212,b=28,t=10,v=x.hr.filter(z=>z!=null),r=x.rhr;
   const lo0=Math.min(...v,r??Infinity),hi0=Math.max(...v,r??-Infinity),st=[5,10,20,50].find(q=>Math.ceil(hi0/q)-Math.floor(lo0/q)<=4)||50,lo=Math.floor(lo0/st)*st,hi=Math.max(lo+st,Math.ceil(hi0/st)*st);
   const X=i=>HL+Math.min(1,(i+.5)*PS/x.len)*(W-HL),Y=q=>t+(hi-q)/(hi-lo)*(H-b-t);let o='';
-  for(let q=lo;q<=hi;q+=st)o+=`<path d="M${HL} ${Y(q)}H${W}" stroke="#272B31"/><text x="0" y="${Y(q)+4}">${q}</text>`;
+  for(let q=lo;q<=hi;q+=st)o+=`<path d="M${HL} ${Y(q)}H${W}" stroke="#3A332B"/><text x="0" y="${Y(q)+4}">${q}</text>`;
   zeiten(x,W).forEach(([z,a,px])=>o+=`<text x="${px.toFixed(1)}" y="${H-6}" text-anchor="${a}">${clock(z)}</text>`);
-  o+=`<path d="${x.hr.map((z,i)=>z==null?'':(x.hr[i-1]!=null?'L':'M')+X(i).toFixed(1)+' '+Y(z).toFixed(1)).join('')}" fill="none" stroke="#B4A1FF" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>`;
-  if(r!=null)o+=`<path d="M${HL} ${Y(r).toFixed(1)}H${W}" stroke="#F3F5F7" stroke-opacity=".75" stroke-dasharray="3 5"/>`;
+  o+=`<path d="${x.hr.map((z,i)=>z==null?'':(x.hr[i-1]!=null?'L':'M')+X(i).toFixed(1)+' '+Y(z).toFixed(1)).join('')}" fill="none" stroke="#9DAAFF" stroke-opacity="${phs!=null&&x.seg?.3:1}" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+  if(phs!=null&&x.seg)x.seg.filter(q=>q[0]==phs).forEach(q=>{const a=Math.floor(q[1]/PS),e=Math.min(x.hr.length-1,Math.ceil((q[1]+q[2])/PS));let d='';for(let i=a;i<=e;i++)if(x.hr[i]!=null)d+=(d&&x.hr[i-1]!=null?'L':'M')+X(i).toFixed(1)+' '+Y(x.hr[i]).toFixed(1);o+=`<path d="${d}" fill="none" stroke="${PH[phs][1]}" stroke-width="2.5" stroke-linejoin="round"/>`});
+  if(r!=null)o+=`<path d="M${HL} ${Y(r).toFixed(1)}H${W}" stroke="#F6F0E7" stroke-opacity=".75" stroke-dasharray="3 5"/>`;
   el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.setAttribute('height',H);el.innerHTML=o+'<g id="pc"></g>';PK={X,Y,H,b,t};pulsLese();
 }
 function pulsLese(){const x=D[cur],c=$('pc');if(!c||!PK)return;if(pi==null){c.innerHTML='';$('pl').textContent='Kurve berühren für den Puls zur Uhrzeit';return}
   const i=pi=C(pi,0,x.hr.length-1),z=x.hr[i],a=PK.X(i),q=x.seg?.find(s=>i*PS+1<s[1]+s[2]);
-  c.innerHTML=`<path d="M${a} ${PK.t}V${PK.H-PK.b}" stroke="#F3F5F7" stroke-opacity=".7"/>`+(z==null?'':`<circle cx="${a}" cy="${PK.Y(z)}" r="4.5" fill="var(--bg)" stroke="#F3F5F7" stroke-width="2"/>`);
+  c.innerHTML=`<path d="M${a} ${PK.t}V${PK.H-PK.b}" stroke="#F6F0E7" stroke-opacity=".7"/>`+(z==null?'':`<circle cx="${a}" cy="${PK.Y(z)}" r="4.5" fill="var(--bg)" stroke="#F6F0E7" stroke-width="2"/>`);
   $('pl').innerHTML=`${uhr(x,i)} Uhr · <b>${z==null?'kein Wert':z+' /min'}</b>${q?' · '+PH[q[0]][0]:''}`}
 
 /* Trends: der Zeitraum endet am gewählten Tag */
 let P=null;
 function trend(){
   const m=M[met],x=D[cur],s=Math.max(0,cur-rng+1),a=D.slice(s,cur+1),v=a.map(y=>y[met]),ok=vals(a,met),me=mit(cur,met,rng),rn=RN.find(r=>r[0]==rng);
-  $('tt').textContent=m.l;$('tw').innerHTML=big(met,x[met]);
+  $('trends').style.setProperty('--a',m.f);$('tt').textContent=m.l;$('tw').innerHTML=big(met,x[met]);
   $('td').innerHTML=x[met]==null?grund(x,met):me==null?'noch kein Vergleich':`<b>${dif(met,x[met],me)}</b>zum ${rng==365?'Jahres':rng+'-Tage'}-Ø`;
   $('rng').innerHTML=RN.map(([n,k,l])=>`<button data-r="${n}" aria-pressed="${n==rng}" aria-label="${l}">${k}</button>`).join('');
   $('wo').textContent=`aktuell, Ø ${rn[1]}`;
@@ -304,14 +345,14 @@ function trend(){
   const lo0=Math.min(...ok,me??Infinity),hi0=Math.max(...ok,me??-Infinity),st=m.st.find(q=>Math.ceil(hi0/q)-Math.floor(lo0/q)<=5)||m.st[3],lo=Math.floor(lo0/st)*st,hi=Math.max(lo+st,Math.ceil(hi0/st)*st),r=W<600?46:58,b=28,t=22;
   const X=i=>6+i/(L0-1)*(W-r-12),Y=q=>t+(hi-q)/(hi-lo)*(H-b-t),L=q=>q.map((z,i)=>z==null?'':(q[i-1]!=null?'L':'M')+X(i).toFixed(1)+' '+Y(z).toFixed(1)).join('');
   const ax=q=>met=='sleep'?de(q/60,q%60?1:0)+' h':m.s?sg(rd(met,q),de(Math.abs(q),1)):de(q,st<1?1:0);
-  let o='';for(let q=lo;q<=hi+st/9;q+=st)o+=`<path d="M0 ${Y(q)}H${W-r}" stroke="#272B31"/><text x="${W}" y="${Y(q)+4}" text-anchor="end">${ax(q)}</text>`;
+  let o='';for(let q=lo;q<=hi+st/9;q+=st)o+=`<path d="M0 ${Y(q)}H${W-r}" stroke="#3A332B"/><text x="${W}" y="${Y(q)+4}" text-anchor="end">${ax(q)}</text>`;
   const k=W<600?1:3;for(let i=0;i<=k;i++){const j=Math.round(i/k*(L0-1));o+=`<text x="${i==0?0:i==k?W-r:X(j)}" y="${H-6}" text-anchor="${i==0?'start':i==k?'end':'middle'}">${day(a[j].d,{day:'numeric',month:'short',...(rng==365&&{year:'2-digit'})})}</text>`}
-  if(gl)o+=`<path d="${L(v)}" fill="none" stroke="#FF945D" stroke-opacity=".38"/>`;
-  o+=`<path d="${L(ma)}" fill="none" stroke="#FF945D" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
-  v.forEach((z,i)=>{if(z!=null&&v[i-1]==null&&v[i+1]==null)o+=`<circle cx="${X(i).toFixed(1)}" cy="${Y(z).toFixed(1)}" r="2" fill="#FF945D"/>`});
-  const tag=(x,y,t,an,f)=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${an}" style="fill:${f};font-weight:600;paint-order:stroke;stroke:#060809;stroke-width:4px">${t}</text>`;
-  if(me!=null)o+=`<path d="M0 ${Y(me).toFixed(1)}H${W-r}" stroke="#9CA5B1" stroke-dasharray="3 5"/>`+tag(2,Y(me)-6,'Ø '+txt(met,me),'start','#C3CAD3');
-  const li=v.findLastIndex(z=>z!=null);o+=`<circle cx="${X(li).toFixed(1)}" cy="${Y(v[li]).toFixed(1)}" r="4.5" fill="#060809" stroke="#FF945D" stroke-width="2"/>`+tag(Math.min(X(li)+4,W-r),Y(v[li])-11,txt(met,v[li]),'end','#FF945D')+'<g id="cross"></g>';
+  if(gl)o+=`<path d="${L(v)}" fill="none" stroke="${m.f}" stroke-opacity=".38"/>`;
+  o+=`<path d="${L(ma)}" fill="none" stroke="${m.f}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  v.forEach((z,i)=>{if(z!=null&&v[i-1]==null&&v[i+1]==null)o+=`<circle cx="${X(i).toFixed(1)}" cy="${Y(z).toFixed(1)}" r="2" fill="${m.f}"/>`});
+  const tag=(x,y,t,an,f)=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${an}" style="fill:${f};font-weight:600;paint-order:stroke;stroke:#15120F;stroke-width:4px">${t}</text>`;
+  if(me!=null)o+=`<path d="M0 ${Y(me).toFixed(1)}H${W-r}" stroke="#B3A797" stroke-dasharray="3 5"/>`+tag(2,Y(me)-6,'Ø '+txt(met,me),'start','#D8CCBC');
+  const li=v.findLastIndex(z=>z!=null);o+=`<circle cx="${X(li).toFixed(1)}" cy="${Y(v[li]).toFixed(1)}" r="4.5" fill="#15120F" stroke="${m.f}" stroke-width="2"/>`+tag(Math.min(X(li)+4,W-r),Y(v[li])-11,txt(met,v[li]),'end',m.f)+'<g id="cross"></g>';
   el.setAttribute('height',H);el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.innerHTML=o;P={a,v,ma,X,Y,W,H,b,r,t,gl};
   const al=vals(D.slice(Math.max(0,s-rng),s),met),zv=al.length>=rng/2?avg(al):null,sc=avg(ok),ab=sd(ok);
   const satz=`Im Schnitt ${txt(met,sc)}${zv==null?'':`, ${dif(met,sc,zv)} gegenüber den ${rng} Tagen davor`}.${ok.length<7?'':` Üblicher Bereich: ${txt(met,sc-ab)} bis ${txt(met,sc+ab)}.`}`;
@@ -320,7 +361,7 @@ function trend(){
   cross();
 }
 function cross(){const c=$('cross');if(!c||!P)return;if(hov==null){$('tip').textContent='Kurve berühren für einzelne Tage';c.innerHTML='';return}
-  const i=hov=C(hov,0,P.a.length-1),x=P.X(i),z=P.v[i];c.innerHTML=`<path d="M${x} ${P.t}V${P.H-P.b}" stroke="#F3F5F7" stroke-opacity=".6"/>`+(z==null?'':`<circle cx="${x}" cy="${P.Y(z)}" r="4" fill="#F3F5F7"/>`);
+  const i=hov=C(hov,0,P.a.length-1),x=P.X(i),z=P.v[i];c.innerHTML=`<path d="M${x} ${P.t}V${P.H-P.b}" stroke="#F6F0E7" stroke-opacity=".6"/>`+(z==null?'':`<circle cx="${x}" cy="${P.Y(z)}" r="4" fill="#F6F0E7"/>`);
   $('tip').innerHTML=`${day(P.a[i].d,lang)} · <b>${z==null?'kein Wert':txt(met,z)}</b>${P.gl&&P.ma[i]!=null?` · 7-Tage-Ø ${txt(met,P.ma[i])}`:''}`}
 const mv=e=>{if(!P)return;const q=$('tr').getBoundingClientRect();hov=Math.round((e.clientX-q.left-6)/(P.W-P.r-12)*(P.a.length-1));cross()};
 $('tr').onpointermove=mv;$('tr').onpointerdown=mv;$('tr').onpointerleave=e=>{if(e.pointerType=='mouse'){hov=null;cross()}};$('tr').onblur=()=>{hov=null;cross()};
@@ -329,16 +370,26 @@ $('tr').onkeydown=e=>{const m={ArrowLeft:-1,ArrowRight:1}[e.key];if(m&&P){e.prev
 function render(){
   const x=D[cur];$('date').textContent=day(x.d,{...lang,...(x.d.getFullYear()!=new Date().getFullYear()&&{weekday:undefined,year:'numeric'})}).replace('.,',',');$('next').disabled=cur==TOT-1;$('prev').disabled=cur==0;hov=null;
   document.querySelectorAll('#nav button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.v==document.body.dataset.v));
-  heute();schlaf();trend();
+  heute();erholung();schlaf();trend();
 }
 const go=n=>{cur=C(n,0,TOT-1);render()},gehe=v=>{document.body.dataset.v=v;render();scrollTo(0,0)},breit=matchMedia('(min-width:1000px)');
 const messen=e=>{const b=e.target.closest('[data-k]');if(!b)return;met=b.dataset.k;if(breit.matches){render();return $('tt').focus({preventScroll:true})}gehe('trends');$('tt').focus({preventScroll:true})};
 $('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
 $('nav').onclick=e=>{const b=e.target.closest('button');if(b)gehe(b.dataset.v)};
 $('vit').onclick=$('weitere').onclick=messen;
-$('sv').onclick=e=>{const b=e.target.closest('[data-n]');if(b){go(+b.dataset.n);$('sv').querySelector(`[data-n="${cur}"]`).focus({preventScroll:true})}};
+$('ev').onclick=messen;$('heute').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)gehe(b.dataset.go)});
+$('sv').onclick=e=>{const p=e.target.closest('[data-p]');if(p){phs=phs==+p.dataset.p?null:+p.dataset.p;$('sv').querySelectorAll('[data-p]').forEach(z=>z.setAttribute('aria-pressed',phs==+z.dataset.p));hyp();puls();return}
+  if(e.target.closest('[data-k]'))return messen(e);const b=e.target.closest('[data-n]');if(b){go(+b.dataset.n);$('sv').querySelector(`[data-n="${cur}"]`).focus({preventScroll:true})}};
 $('rng').onclick=e=>{const b=e.target.closest('button');if(!b)return;rng=+b.dataset.r;hov=null;trend();$('rng').querySelector('[aria-pressed=true]').focus()};
 const umbruch=()=>{if(breit.matches&&document.body.dataset.v=='trends')document.body.dataset.v='heute';render()};breit.onchange=umbruch;
+
+/* Kalender */
+let km;const mi=d=>d.getFullYear()*12+d.getMonth(),kal=()=>{const y=Math.floor(km/12),m=km%12,v=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();$('kn').textContent=day(new Date(y,m,1),{month:'long',year:'numeric'});$('kz').disabled=km<=mi(D[0].d);$('kv').disabled=km>=mi(D.at(-1).d);
+  let o=['Mo','Di','Mi','Do','Fr','Sa','So'].map(w=>`<span>${w}</span>`).join('')+'<span></span>'.repeat(v);const t=new Map(D.map((x,i)=>[x.d.toDateString(),i]));
+  for(let i=1;i<=n;i++){const q=t.get(new Date(y,m,i).toDateString()),x=D[q],w=x?.rec??(x?.sleep!=null?Math.min(100,x.sleep/4.8):null);o+=`<button ${x?`data-n="${q}" aria-pressed="${q==cur}" aria-label="${wd(x)}${x.rec!=null?', Erholung '+x.rec:x.sleep!=null?', Schlaf '+txt('sleep',x.sleep):', keine Nacht'}"`:'disabled'}>${i}${w==null?'<i></i>':`<i><i style="--w:${w}%;--f:var(--${x.rec!=null?'erh':'schl'})"></i></i>`}</button>`}
+  $('kt').innerHTML=o};
+$('kalauf').onclick=()=>{km=mi(D[cur].d);kal();$('kal').showModal()};$('kz').onclick=()=>{km--;kal()};$('kv').onclick=()=>{km++;kal()};$('kx').onclick=()=>$('kal').close();
+$('kal').onclick=e=>{if(e.target==$('kal'))return $('kal').close();const b=e.target.closest('[data-n]');if(b){$('kal').close();go(+b.dataset.n)}};
 
 /* Mehr */
 $('ziel').innerHTML='<option value="0">Kein Ziel</option>'+Array.from({length:17},(_,i)=>360+i*15).map(z=>`<option value="${z}">${txt('sleep',z)}</option>`).join('');$('ziel').value=ziel;
