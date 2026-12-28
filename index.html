@@ -301,12 +301,12 @@ let pi=null;const PS=2,uhr=(x,i)=>clock(x.bed+i*PS);
 function puls0(x){
   if(x.sleep==null)return'';
   if(!x.hr)return'<div class="puls"><h2 class="rub">Puls im Schlaf</h2><p class="klein unter">Für diese Nacht liegt kein Pulsverlauf vor.</p></div>';
-  const v=x.hr.filter(z=>z!=null),lo=Math.min(...v),hi=Math.max(...v),r=x.rhr,un=r==null?0:Math.round(v.filter(z=>z<=r).length/v.length*100);
+  const wa=new Set();x.seg?.forEach(q=>{if(!q[0])for(let i=Math.ceil(q[1]/PS);i*PS<q[1]+q[2];i++)wa.add(i)});const sl=x.hr.map((z,i)=>wa.has(i)?null:z),v0=sl.filter(z=>z!=null),v=v0.length?v0:x.hr.filter(z=>z!=null),H=v0.length?sl:x.hr,lo=Math.min(...v),hi=Math.max(...v),r=x.rhr,un=r==null?0:Math.round(v.filter(z=>z<=r).length/v.length*100);
   const w=(n,z,t)=>`<div><span class="klein">${n}</span><b>${z} <small>/min</small></b><span class="klein">${t}</span></div>`;
   return`<div class="puls"><div class="zk" style="padding:0"><h2 class="rub">Puls im Schlaf</h2><span>${r==null?'':`Gestrichelt: Ruhepuls ${r}`}</span></div><p class="lese" id="pl" aria-live="polite"></p>
-  <svg class="voll" id="pk" tabindex="0" role="img" aria-label="Puls von ${von(x)} Uhr. Durchschnitt ${de(avg(v))}, niedrigster Wert ${lo} um ${uhr(x,x.hr.indexOf(lo))} Uhr, höchster Wert ${hi} um ${uhr(x,x.hr.indexOf(hi))} Uhr. Mit Pfeiltasten ablesen."></svg>
-  <div class="drei">${w('Tiefster',lo,uhr(x,x.hr.indexOf(lo))+' Uhr')}${w('Schnitt',de(avg(v)),'ganze Nacht')}${w('Höchster',hi,uhr(x,x.hr.indexOf(hi))+' Uhr')}</div>
-  ${r==null?'<p class="klein unter">Der Ruhepuls fehlt für diesen Tag, deshalb gibt es keine Vergleichslinie.</p>':`<p class="klein unter">${un} % der Nacht höchstens bei deinem Ruhepuls von ${r}, ${100-un} % darüber.</p>`}</div>`;
+  <svg class="voll" id="pk" tabindex="0" role="img" aria-label="Puls von ${von(x)} Uhr. Durchschnitt ${de(avg(v))}, niedrigster Wert ${lo} um ${uhr(x,H.indexOf(lo))} Uhr, höchster Wert ${hi} um ${uhr(x,H.indexOf(hi))} Uhr. Mit Pfeiltasten ablesen."></svg>
+  <div class="drei">${w('Tiefster',lo,uhr(x,H.indexOf(lo))+' Uhr')}${w('Schnitt',de(avg(v)),v0.length&&wa.size?'ohne Wachphasen':'ganze Nacht')}${w('Höchster',hi,uhr(x,H.indexOf(hi))+' Uhr')}</div>
+  ${r==null?'<p class="klein unter">Der Ruhepuls fehlt für diesen Tag, deshalb gibt es keine Vergleichslinie.</p>':`<p class="klein unter">${un} % ${v0.length&&wa.size?'der Schlafzeit':'der Nacht'} höchstens bei deinem Ruhepuls von ${r}, ${100-un} % darüber.</p>`}</div>`;
 }
 function pulsInit(){pi=null;const p=$('pk'),x=D[cur];if(!p)return;
   p.onpointerdown=p.onpointermove=e=>{pi=Math.floor((e.clientX-p.getBoundingClientRect().left-HL)/(p.clientWidth-HL)*x.len/PS);pulsLese()};

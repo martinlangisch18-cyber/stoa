@@ -48,19 +48,37 @@ export function night(s) {
 }
 
 // Nickerchen zaehlen nicht als Nacht. Ohne Kennzeichnung gilt Schlaf ab 3 Stunden als Nacht.
-export const isNight = s => s.metadata?.mainSleep === true || (s.metadata?.mainSleep == null && num(s.summary?.minutesAsleep) >= 180);
+export const isNight = s => s.metadata?.mainSleep === true || (s.metadata?.mainSleep == null && !s.metadata?.nap && num(s.summary?.minutesAsleep) >= 180);
+
+// Wer nachts lange wach liegt, bekommt von Google mehrere Abschnitte, die spaeteren als Nickerchen markiert.
+// Abschnitte mit hoechstens 4 Stunden Abstand, die zwischen 20 und 12 Uhr beginnen, gehoeren zu einer Nacht. Die Pause zaehlt als wach.
+const PAUSE = 240, S0 = s => Date.parse(s.interval.startTime), S1 = s => Date.parse(s.interval.endTime);
+const nachts = s => { const h = new Date(local(s.interval.startTime, s.interval.startUtcOffset)).getUTCHours(); return h >= 20 || h < 12; };
+export const nightDay = s => iso(local(s.interval.endTime, s.interval.endUtcOffset));
+function join(a, b) {
+  const st = s => s.stages?.length && s.stages.every(x => x.type in PHASE) ? s.stages : null, x = st(a), y = st(b);
+  return { ...a, interval: { ...a.interval, endTime: b.interval.endTime, endUtcOffset: b.interval.endUtcOffset }, metadata: { ...a.metadata, mainSleep: true, nap: false },
+    stages: x && y ? [...x, { type: 'AWAKE', startTime: a.interval.endTime, endTime: b.interval.startTime }, ...y] : [],
+    summary: { minutesAsleep: (num(a.summary?.minutesAsleep) ?? 0) + (num(b.summary?.minutesAsleep) ?? 0) } };
+}
+/** Schlafdatenpunkte -> ein Datenpunkt je Nacht, zusammengehoerige Abschnitte verbunden. */
+export function nights(points) {
+  const all = points.map(p => p.sleep).filter(Boolean).sort((a, b) => S0(a) - S0(b)), main = new Map();
+  for (const s of all) if (isNight(s) && night(s).sleep > (main.has(nightDay(s)) ? night(main.get(nightDay(s))).sleep : 0)) main.set(nightDay(s), s);
+  const taken = new Set(main.values());
+  return [...main.values()].map(m => {
+    let n = m; const i = all.indexOf(m), fits = (a, b) => S0(b) >= S1(a) && S0(b) - S1(a) <= PAUSE * MIN;
+    for (let k = i + 1; k < all.length && !taken.has(all[k]) && nachts(all[k]) && fits(n, all[k]); k++) { taken.add(all[k]); n = join(n, all[k]); }
+    for (let k = i - 1; k >= 0 && !taken.has(all[k]) && nachts(all[k]) && fits(all[k], n); k--) { taken.add(all[k]); n = join(all[k], n); }
+    return { sleep: n };
+  });
+}
 
 /** old: bisherige Naechte, raw: { Datentyp: [Datenpunkte] }. Neue Werte ersetzen alte, fehlende loeschen nichts. */
 export function merge(old, raw) {
   const days = new Map(old.map(x => [x.d, { ...empty(x.d), ...x }]));
   const put = (d, v) => days.set(d, { ...(days.get(d) ?? empty(d)), ...v });
-  const best = new Map();
-  for (const p of raw.sleep ?? []) {
-    if (!p.sleep || !isNight(p.sleep)) continue;
-    const n = night(p.sleep);
-    if (n.sleep > (best.get(n.d)?.sleep ?? 0)) best.set(n.d, n);
-  }
-  for (const [d, n] of best) put(d, n);
+  for (const p of nights(raw.sleep ?? [])) { const n = night(p.sleep); put(n.d, n); }
   for (const [type, [key, f]] of Object.entries(DAILY)) for (const p of raw[type] ?? []) {
     const v = p[key]; if (!v?.date) continue;
     const got = Object.fromEntries(Object.entries(f(v)).filter(([, x]) => x != null));

@@ -24,6 +24,11 @@ export function demo(count, gaps = false) {
     const k = out.length - 1 - i;
     if (k % 9 == 2 || k % 9 == 3) for (const f in x) { if (f != 'd') x[f] = null; } // Band nicht getragen
     if (k % 9 == 5) x.hrv = x.te = null;                                              // Einzelwerte fehlen
+    if (k % 9 == 0) {                                                                 // lange wach, dann weitergeschlafen
+      const j = Math.floor(x.seg.length * .7), t = x.seg[j][1], w = 170;
+      x.seg = [...x.seg.slice(0, j), [0, t, w], ...x.seg.slice(j).map(([p, s, m]) => [p, s + w, m])]; x.ph[0] += w; x.len += w;
+      x.hr.splice(Math.round(t / 2), 0, ...Array.from({ length: w / 2 }, (_, i) => x.rhr + 12 + i % 5));
+    }
     if (k % 9 == 1 && x.hr) x.hr.fill(null, 60, 110);                                 // Pulsluecke
     if (k % 9 == 7) x.hr = null;                                                      // kein Puls
     if (k % 9 == 6) x.seg = x.ph = null;                                              // keine Phasen erkannt
