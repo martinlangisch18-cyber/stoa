@@ -1,0 +1,44 @@
+# Startet stoa.yml regelmaessig, weil GitHubs eigener Zeitplan oft viele Stunden ausfaellt.
+# Die Pause macht der Wait timer der Umgebung "takt" (Settings > Environments). Dabei laeuft kein Rechner.
+# Danach startet sich der Takt selbst neu. Der Zeitplan hier bringt ihn nur wieder in Gang, falls er abreisst.
+name: Takt
+on:
+  schedule:
+    - cron: '43 * * * *'
+  push:
+    branches: [main]
+    paths: [.github/workflows/takt.yml]
+  workflow_dispatch:
+
+permissions: {}
+concurrency:
+  group: takt
+  cancel-in-progress: false
+
+jobs:
+  takt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: takt
+    permissions:
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      # Ohne Wartezeit wuerde sich der Ablauf pausenlos selbst starten.
+      - name: Wartezeit pruefen
+        run: |
+          min=$(gh api "repos/$GH_REPO/environments/takt" --jq '[.protection_rules[]? | select(.type == "wait_timer") | .wait_timer] | max // 0')
+          echo "Wartezeit: $min Minuten"
+          [ "$min" -ge 10 ] || { echo "::error::Umgebung takt braucht einen Wait timer von mindestens 10 Minuten."; exit 1; }
+      - name: Naechsten Takt vormerken
+        run: |
+          # Steht schon einer an, keinen zweiten starten, sonst gaebe es mehrere Takte nebeneinander.
+          offen=$(gh api "repos/$GH_REPO/actions/workflows/takt.yml/runs?per_page=30" --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID and .status != \"completed\")] | length")
+          [ "$offen" -gt 0 ] || gh workflow run takt.yml --ref main
+      - name: Daten holen
+        if: success() || failure()
+        run: gh workflow run stoa.yml --ref main
+      - name: Zeitplan wach halten
+        run: gh workflow enable takt.yml

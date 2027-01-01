@@ -163,8 +163,8 @@ const note=(h,s)=>{$('head').textContent=h;$('sub').textContent=s;document.body.
 const enc=!['localhost','127.0.0.1'].includes(location.hostname)||new URLSearchParams(location.search).has('enc');
 let data,off=false;const born=Date.now();
 if(enc){navigator.serviceWorker?.register('sw.js').catch(()=>{});navigator.storage?.persist?.().catch(()=>{});
-  /* Als App bleibt die Seite lange offen: beim Zurückkehren nach 30 Minuten neu laden. */
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-born>18e5&&$('lock').hidden)location.reload()})}
+  /* Als App bleibt die Seite lange offen: beim Zurückkehren nach 5 Minuten neu laden. */
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-born>3e5&&$('lock').hidden)location.reload()})}
 try{const r=await fetch((enc?'data.enc.json':'data.json')+location.search,{cache:'no-store'});if(!r.ok)throw 0;off=r.headers.get('x-stoa')=='offline';data=await r.json()}
 catch{note('Deine Daten sind gerade nicht erreichbar','Prüfe die Verbindung und lade die Seite neu.');return}
 
